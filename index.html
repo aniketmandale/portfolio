@@ -2,1742 +2,858 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Aniket Mandale — DevOps &amp; Cloud Engineer Portfolio</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aniket Tejram Mandale — Resume</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            brand: {
-              50: '#ecfeff',
-              100: '#cffafe',
-              200: '#a5f3fc',
-              300: '#67e8f9',
-              400: '#22d3ee',
-              500: '#06b6d4',
-              600: '#0891b2',
-              700: '#0e7490',
-              800: '#155e75',
-              900: '#164e63',
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    * {
-      -webkit-tap-highlight-color: transparent;
+    :root {
+      --gold: #e4bf6b;
+      --gold-soft: rgba(228, 191, 107, 0.32);
+      --gold-faint: rgba(228, 191, 107, 0.14);
+      --card-bg: rgba(11, 17, 34, 0.78);
+      --card-bg-hover: rgba(14, 21, 41, 0.86);
+      --text-main: #f3ede0;
+      --text-muted: #d6ceb9;
+      --text-dim: #b4aa93;
+      --pill-bg: rgba(228, 191, 107, 0.1);
     }
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: #060a17;
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.62;
       overflow-x: hidden;
     }
-    .font-mono {
-      font-family: 'JetBrains Mono', monospace;
+
+    /* ==================== HOGWARTS FIXED SCENERY BACKDROP ==================== */
+    .hogwarts-scenery {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 75% 50% at 78% 16%, rgba(164, 196, 255, 0.18) 0%, rgba(72, 104, 170, 0.08) 42%, transparent 72%),
+        radial-gradient(ellipse 90% 45% at 25% 22%, rgba(56, 118, 138, 0.16) 0%, transparent 65%),
+        linear-gradient(180deg, #050915 0%, #0b152d 34%, #152546 62%, #1d2d4e 76%, #091224 84%, #040813 100%);
     }
-    /* Custom subtle grid background */
-    .bg-grid-pattern {
-      background-size: 32px 32px;
-      background-image: 
-        linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+
+    #hogwartsCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
     }
-    /* Hide scrollbar for horizontal pill bars on mobile */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+
+    /* Enchanted Aurora Mist */
+    .aurora-mist {
+      position: absolute;
+      inset: -10% -10% 35% -10%;
+      background:
+        radial-gradient(ellipse 55% 28% at 30% 38%, rgba(62, 165, 160, 0.12), transparent 70%),
+        radial-gradient(ellipse 50% 24% at 70% 30%, rgba(143, 128, 224, 0.1), transparent 70%);
+      filter: blur(28px);
+      animation: auroraDrift 20s ease-in-out infinite alternate;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-2%, 0, 0) scale(1); opacity: 0.75; }
+      100% { transform: translate3d(2.5%, -1.5%, 0) scale(1.05); opacity: 1; }
     }
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 0.45; transform: scale(1); }
-      50% { opacity: 0.75; transform: scale(1.04); }
+
+    /* Castle & Highlands SVG Layer */
+    .castle-backdrop-svg {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      min-width: 960px;
+      object-fit: cover;
     }
-    .animate-glow {
-      animation: pulseGlow 6s ease-in-out infinite;
+
+    /* Flickering warm windows inside castle */
+    .castle-window {
+      animation: windowFlicker 4.5s ease-in-out infinite;
     }
-    /* Refined 60-30-10 Warm Stone & Deep Sage-Teal neutral accents */
-    .prism-border-top {
-      background: linear-gradient(90deg, #0f766e 0%, #115e59 50%, #0d9488 100%);
+    .castle-window.delay-1 { animation-delay: 0.9s; }
+    .castle-window.delay-2 { animation-delay: 1.8s; }
+    .castle-window.delay-3 { animation-delay: 2.7s; }
+
+    @keyframes windowFlicker {
+      0%, 100% { opacity: 0.88; }
+      45% { opacity: 1; }
+      55% { opacity: 0.72; }
+      75% { opacity: 0.96; }
     }
-    .prism-text-gradient {
-      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #b45309 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+
+    /* Lake water shimmer */
+    .lake-reflection {
+      animation: lakeShimmer 6s ease-in-out infinite alternate;
+      transform-origin: center;
     }
-    .dark .prism-text-gradient {
-      background: linear-gradient(135deg, #2dd4bf 0%, #5eead4 60%, #fbbf24 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+
+    @keyframes lakeShimmer {
+      0% { opacity: 0.48; transform: scaleX(1); }
+      100% { opacity: 0.78; transform: scaleX(1.03); }
     }
-    /* Safe bottom padding on mobile for floating dock */
-    @media (max-width: 767px) {
-      .mobile-safe-bottom {
-        padding-bottom: 5.5rem;
+
+    /* ==================== RESUME LAYOUT ==================== */
+    .page-shell {
+      position: relative;
+      z-index: 10;
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 3.5rem;
+    }
+
+    /* Top Minimal Anchor Navigation */
+    .section-nav {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 30;
+      margin-bottom: 1.5rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(8, 13, 27, 0.82);
+      border: 1px solid var(--gold-soft);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.25rem 0.45rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .section-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .section-nav a:hover {
+      color: var(--gold);
+      background: var(--gold-faint);
+    }
+
+    /* Resume Cards */
+    .resume-card {
+      background: var(--card-bg);
+      border: 1px solid var(--gold-soft);
+      border-radius: 16px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.35rem;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 240, 200, 0.08);
+      scroll-margin-top: 4.75rem;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .resume-card:hover {
+      background: var(--card-bg-hover);
+      border-color: rgba(228, 191, 107, 0.5);
+    }
+
+    /* Header Card */
+    .hero-header {
+      text-align: center;
+      padding: 2rem 1.75rem;
+      background: linear-gradient(180deg, rgba(14, 21, 42, 0.84) 0%, rgba(10, 15, 31, 0.82) 100%);
+    }
+
+    .hero-header h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.65rem, 3.8vw, 2.45rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #f9ebd0;
+      text-shadow: 0 2px 16px rgba(228, 191, 107, 0.28);
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.45rem 0.7rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .contact-bar a {
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(228, 191, 107, 0.45);
+      transition: color 0.2s ease, text-decoration-color 0.2s ease;
+    }
+
+    .contact-bar a:hover {
+      color: #fff2cf;
+      text-decoration-color: #fff2cf;
+    }
+
+    .contact-sep {
+      color: rgba(228, 191, 107, 0.5);
+      user-select: none;
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--gold);
+      text-transform: uppercase;
+      padding-bottom: 0.55rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--gold-soft);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .section-ornament {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    /* Objective */
+    .objective-text {
+      color: var(--text-main);
+      font-size: 0.96rem;
+      line-height: 1.72;
+    }
+
+    /* Technical Skills */
+    .skills-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .skill-row {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.025);
+      border-left: 2px solid var(--gold-soft);
+    }
+
+    .skill-row strong {
+      color: #f8ecd2;
+      font-weight: 600;
+    }
+
+    /* Bullet Lists */
+    .resume-bullets {
+      list-style: none;
+      display: grid;
+      gap: 0.58rem;
+    }
+
+    .resume-bullets li {
+      position: relative;
+      padding-left: 1.15rem;
+      font-size: 0.935rem;
+      color: var(--text-muted);
+    }
+
+    .resume-bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Project & Experience Entries */
+    .entry-list {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .entry-item {
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid rgba(228, 191, 107, 0.14);
+    }
+
+    .entry-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .entry-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.35rem 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .entry-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #faf0da;
+    }
+
+    .entry-title a {
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(228, 191, 107, 0.5);
+    }
+
+    .entry-title a:hover {
+      color: #fff4d6;
+    }
+
+    .entry-date {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--gold);
+    }
+
+    .tools-line {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+
+    .tools-line strong {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: 1.25rem 0.85rem 2.5rem;
+      }
+      .resume-card {
+        padding: 1.2rem 1.1rem;
+      }
+      .section-nav {
+        border-radius: 14px;
+      }
+    }
+
+    @media print {
+      .hogwarts-scenery,
+      .section-nav {
+        display: none !important;
+      }
+      body {
+        background: #fff !important;
+        color: #111 !important;
+      }
+      .resume-card {
+        background: #fff !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        color: #111 !important;
+        break-inside: avoid;
+      }
+      .hero-header h1,
+      .section-title,
+      .entry-title,
+      .skill-row strong {
+        color: #111 !important;
+      }
+      .objective-text,
+      .skill-row,
+      .resume-bullets li,
+      .contact-bar,
+      .contact-bar a,
+      .entry-title a,
+      .entry-date,
+      .tools-line {
+        color: #222 !important;
       }
     }
   </style>
 </head>
-<body class="bg-[#FAF8F5] text-stone-900 dark:bg-[#141413] dark:text-stone-100 transition-colors duration-300 selection:bg-amber-500 selection:text-stone-950 mobile-safe-bottom">
+<body>
 
-  <!-- Top Multi-Color Prism Ribbon -->
-  <div class="fixed top-0 left-0 right-0 h-1 prism-border-top z-50"></div>
+  <!-- ==================== HOGWARTS NIGHT SCENERY BACKGROUND ==================== -->
+  <div class="hogwarts-scenery" aria-hidden="true">
+    <div class="aurora-mist"></div>
+    <canvas id="hogwartsCanvas"></canvas>
 
-  <!-- Subtle, Calm Ambient Backdrop (Minimalist Warm Stone & Soft Sage) -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-    <div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-teal-600/5 dark:bg-teal-500/5 blur-3xl"></div>
-    <div class="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-amber-600/5 dark:bg-amber-500/5 blur-3xl"></div>
-    <div class="absolute inset-0 bg-grid-pattern"></div>
+    <svg class="castle-backdrop-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff8e3" stop-opacity="1" />
+          <stop offset="28%" stop-color="#e3ecff" stop-opacity="0.72" />
+          <stop offset="60%" stop-color="#87a6e8" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#87a6e8" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="mountainFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#172441" />
+          <stop offset="100%" stop-color="#0d172c" />
+        </linearGradient>
+
+        <linearGradient id="mountainMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#111b33" />
+          <stop offset="100%" stop-color="#091020" />
+        </linearGradient>
+
+        <linearGradient id="castleStone" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#10182b" />
+          <stop offset="55%" stop-color="#0b1121" />
+          <stop offset="100%" stop-color="#060a15" />
+        </linearGradient>
+
+        <linearGradient id="blackLake" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0b1428" />
+          <stop offset="40%" stop-color="#070d1c" />
+          <stop offset="100%" stop-color="#03060f" />
+        </linearGradient>
+
+        <linearGradient id="lakeMoonPath" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#dbe6ff" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#7696d8" stop-opacity="0" />
+        </linearGradient>
+
+        <linearGradient id="lakeCastleGlow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffbf59" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#ffbf59" stop-opacity="0" />
+        </linearGradient>
+
+        <filter id="warmGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="2.5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Enchanted Full Moon -->
+      <circle cx="1270" cy="170" r="160" fill="url(#moonGlow)" />
+      <circle cx="1270" cy="170" r="42" fill="#f7f2dc" opacity="0.95" />
+      <circle cx="1257" cy="162" r="8" fill="#d9d7cb" opacity="0.35" />
+      <circle cx="1282" cy="182" r="11" fill="#d9d7cb" opacity="0.25" />
+
+      <!-- Distant Scottish Highlands -->
+      <path d="M0,620 L180,475 L340,540 L515,435 L680,535 L865,455 L1040,550 L1245,425 L1430,520 L1600,450 L1600,720 L0,720 Z" fill="url(#mountainFar)" opacity="0.88" />
+      <path d="M0,665 L130,555 L295,620 L460,515 L635,605 L810,545 L970,625 L1185,525 L1360,610 L1520,540 L1600,585 L1600,750 L0,750 Z" fill="url(#mountainMid)" />
+
+      <!-- Forbidden Forest Pines (Left & Right Banks) -->
+      <path d="M0,700 L25,650 L45,688 L65,638 L85,685 L108,645 L128,690 L148,632 L172,688 L195,648 L215,695 L238,655 L260,705 L0,705 Z" fill="#060b16" />
+      <path d="M1335,705 L1360,652 L1382,690 L1405,640 L1428,692 L1452,635 L1476,688 L1502,645 L1526,690 L1552,638 L1576,688 L1600,650 L1600,705 Z" fill="#060b16" />
+
+      <!-- Hogwarts Castle Cliffside & Multi-Spire Silhouette -->
+      <g fill="url(#castleStone)">
+        <!-- Rocky Crag Base -->
+        <path d="M235,705 L295,605 L360,585 L430,540 L535,520 L655,515 L775,525 L880,545 L975,585 L1055,635 L1145,705 Z" />
+
+        <!-- Left Boathouse & Viaduct Arches -->
+        <rect x="275" y="575" width="75" height="65" />
+        <polygon points="270,575 312,535 355,575" />
+        <path d="M350,592 L505,592 L505,645 L485,645 L485,616 A14,14 0 0,0 457,616 L457,645 L435,645 L435,616 A14,14 0 0,0 407,616 L407,645 L385,645 L385,616 A14,14 0 0,0 357,616 L357,645 L350,645 Z" />
+
+        <!-- West Wing & Turrets -->
+        <rect x="405" y="455" width="44" height="120" />
+        <polygon points="400,455 427,375 454,455" />
+        <rect x="462" y="425" width="52" height="150" />
+        <polygon points="457,425 488,338 519,425" />
+
+        <!-- The Great Hall (Central Hall with Gabled Roof & Spire) -->
+        <rect x="520" y="435" width="165" height="125" />
+        <polygon points="512,435 602,382 692,435" />
+        <rect x="594" y="340" width="16" height="52" />
+        <polygon points="589,340 602,292 615,340" />
+        <!-- Great Hall Buttresses -->
+        <rect x="536" y="428" width="10" height="132" />
+        <rect x="568" y="428" width="10" height="132" />
+        <rect x="626" y="428" width="10" height="132" />
+        <rect x="658" y="428" width="10" height="132" />
+
+        <!-- Grand Staircase Tower (Tallest Main Spire) -->
+        <rect x="692" y="315" width="66" height="250" />
+        <polygon points="684,315 725,185 766,315" />
+        <!-- Side Turrets on Main Tower -->
+        <rect x="676" y="340" width="18" height="90" />
+        <polygon points="673,340 685,295 697,340" />
+        <rect x="756" y="348" width="18" height="86" />
+        <polygon points="753,348 765,302 777,348" />
+
+        <!-- Astronomy Tower & Clock Tower -->
+        <rect x="772" y="370" width="48" height="195" />
+        <polygon points="766,370 796,265 826,370" />
+        <rect x="832" y="410" width="56" height="155" />
+        <polygon points="826,410 860,335 894,410" />
+
+        <!-- East Wing & Owlery -->
+        <rect x="896" y="468" width="68" height="110" />
+        <polygon points="892,468 930,418 968,468" />
+        <rect x="975" y="495" width="38" height="95" />
+        <polygon points="971,495 994,435 1017,495" />
+      </g>
+
+      <!-- Warm Candlelit Castle Windows -->
+      <g fill="#ffca63" filter="url(#warmGlow)">
+        <!-- Great Hall Tall Gothic Windows -->
+        <rect class="castle-window" x="549" y="458" width="12" height="36" rx="6" />
+        <rect class="castle-window delay-1" x="582" y="455" width="14" height="40" rx="7" />
+        <rect class="castle-window delay-2" x="610" y="455" width="14" height="40" rx="7" />
+        <rect class="castle-window delay-3" x="642" y="458" width="12" height="36" rx="6" />
+
+        <!-- Grand Staircase Tower Windows -->
+        <rect class="castle-window delay-1" x="713" y="335" width="8" height="22" rx="4" />
+        <rect class="castle-window delay-2" x="729" y="335" width="8" height="22" rx="4" />
+        <rect class="castle-window" x="719" y="378" width="10" height="24" rx="5" />
+        <rect class="castle-window delay-3" x="713" y="425" width="8" height="20" rx="4" />
+        <rect class="castle-window delay-1" x="730" y="425" width="8" height="20" rx="4" />
+        <rect class="castle-window" x="720" y="472" width="10" height="24" rx="5" />
+
+        <!-- West Wing & Boathouse Windows -->
+        <rect class="castle-window delay-2" x="307" y="588" width="9" height="16" rx="4.5" />
+        <rect class="castle-window delay-1" x="422" y="482" width="8" height="18" rx="4" />
+        <rect class="castle-window" x="483" y="452" width="9" height="20" rx="4.5" />
+        <rect class="castle-window delay-3" x="483" y="492" width="9" height="18" rx="4.5" />
+
+        <!-- Astronomy & East Wing Windows -->
+        <rect class="castle-window delay-2" x="791" y="405" width="9" height="22" rx="4.5" />
+        <rect class="castle-window" x="791" y="448" width="9" height="20" rx="4.5" />
+        <rect class="castle-window delay-1" x="855" y="438" width="10" height="22" rx="5" />
+        <rect class="castle-window delay-3" x="920" y="492" width="10" height="20" rx="5" />
+        <rect class="castle-window delay-2" x="940" y="492" width="10" height="20" rx="5" />
+        <rect class="castle-window delay-1" x="990" y="518" width="8" height="16" rx="4" />
+      </g>
+
+      <!-- Black Lake & Shimmering Reflections -->
+      <rect x="0" y="704" width="1600" height="196" fill="url(#blackLake)" />
+      <ellipse class="lake-reflection" cx="675" cy="765" rx="230" ry="44" fill="url(#lakeCastleGlow)" />
+      <ellipse class="lake-reflection" cx="1270" cy="755" rx="68" ry="42" fill="url(#lakeMoonPath)" />
+
+      <!-- Horizontal Water Ripples -->
+      <g stroke="#e8c87a" stroke-opacity="0.22" stroke-width="1.5" stroke-linecap="round">
+        <line x1="530" y1="726" x2="625" y2="726" />
+        <line x1="690" y1="734" x2="775" y2="734" />
+        <line x1="560" y1="746" x2="670" y2="746" />
+        <line x1="710" y1="758" x2="815" y2="758" />
+        <line x1="590" y1="772" x2="720" y2="772" />
+      </g>
+      <g stroke="#c6daff" stroke-opacity="0.24" stroke-width="1.5" stroke-linecap="round">
+        <line x1="1225" y1="722" x2="1310" y2="722" />
+        <line x1="1240" y1="736" x2="1298" y2="736" />
+        <line x1="1230" y1="752" x2="1308" y2="752" />
+        <line x1="1246" y1="768" x2="1292" y2="768" />
+      </g>
+    </svg>
   </div>
 
-  <!-- Sticky Top Navigation -->
-  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#FAF8F5]/85 dark:bg-[#141413]/85 border-b border-stone-200/90 dark:border-stone-800/80 transition-colors">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-      <!-- Brand Identity -->
-      <a href="#hero" data-nav="hero" class="nav-scroll-link flex items-center gap-3 group focus:outline-none">
-        <div class="w-10 h-10 rounded-xl bg-teal-700 dark:bg-teal-600 flex items-center justify-center text-white font-mono font-bold text-sm shadow-md shadow-emerald-600/20 group-hover:scale-105 transition-transform">
-          AM
+  <!-- ==================== RESUME CONTENT ==================== -->
+  <div class="page-shell">
+
+    <nav class="section-nav" aria-label="Resume Sections">
+      <a href="#objective">Career Objective</a>
+      <a href="#skills">Technical Skills</a>
+      <a href="#highlights">Practice Highlights</a>
+      <a href="#practice-projects">Practice Projects</a>
+      <a href="#personal-projects">Personal Projects</a>
+      <a href="#experience">Internship Experience</a>
+      <a href="#education">Education</a>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="resume-card hero-header">
+      <h1>ANIKET TEJRAM MANDALE</h1>
+      <div class="contact-bar">
+        <a href="https://www.aniketmandale.in/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        <span class="contact-sep">|</span>
+        <a href="tel:7020085499">7020085499</a>
+        <span class="contact-sep">|</span>
+        <a href="mailto:aniketmandale.professional999@gmail.com">aniketmandale.professional999@gmail.com</a>
+        <span class="contact-sep">|</span>
+        <a href="https://www.linkedin.com/in/aniket-mandale-2820111b8/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span class="contact-sep">|</span>
+        <a href="https://github.com/aniketmandale" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </header>
+
+    <!-- CAREER OBJECTIVE -->
+    <section id="objective" class="resume-card">
+      <h2 class="section-title"><span class="section-ornament">&#10022;</span> Career Objective</h2>
+      <p class="objective-text">
+        B.Tech Computer Science graduate transitioning from an IT infrastructure and network engineering internship into DevOps, backed by self-driven, hands-on practice across cloud platforms, containerization, CI/CD, and infrastructure automation. Combines a solid Linux, networking, and systems-support foundation with practical experience building automated deployment pipelines, provisioning cloud infrastructure as code, and monitoring production-style environments. Seeking an entry-level DevOps/Cloud Support role to apply this foundation to real infrastructure and automation problems.
+      </p>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section id="skills" class="resume-card">
+      <h2 class="section-title"><span class="section-ornament">&#10022;</span> Technical Skills</h2>
+      <div class="skills-list">
+        <div class="skill-row">
+          <strong>Cloud Platforms:</strong> AWS (EC2, S3, EBS, IAM, VPC, ELB, ASG, Route53, CloudWatch, CloudTrail, RDS, Lambda, EFS, KMS, WAF, CDN), Microsoft Azure (VMs, Load Balancer, Scaling, Storage, ARM Templates, Entra ID, Azure DevOps), Google Cloud Platform (Compute Engine, Cloud Storage, Instance Templates)
         </div>
-        <div class="flex flex-col">
-          <div class="flex items-center gap-2">
-            <span class="font-bold tracking-tight text-sm sm:text-base text-stone-900 dark:text-white">Aniket Mandale</span>
+        <div class="skill-row">
+          <strong>Containers &amp; Orchestration:</strong> Docker (Images, Compose, Networking, Volumes, Portainer), Kubernetes (Pods, Deployments, Services, ConfigMaps &amp; Secrets, RBAC, HPA, Namespaces, Helm, Kustomize, Kops, Kubeadm, EKS, CRDs, Network Policies), ArgoCD
+        </div>
+        <div class="skill-row">
+          <strong>CI/CD &amp; Version Control:</strong> Jenkins (Declarative &amp; Scripted Pipelines in Groovy, Master-Slave, Webhooks, Cron/PollSCM), GitHub Actions, GitLab, Git &amp; GitHub, Maven, Nexus/Artifactory
+        </div>
+        <div class="skill-row">
+          <strong>Infrastructure as Code:</strong> Terraform (Modules, Workspaces, State Management, Terraform Cloud/HCP, Sentinel Policy), Ansible (Playbooks, Roles, Vault, Ad-hoc Commands)
+        </div>
+        <div class="skill-row">
+          <strong>Monitoring &amp; Logging:</strong> Prometheus &amp; Grafana, AWS CloudWatch, Dynatrace, Loki &amp; Promtail
+        </div>
+        <div class="skill-row">
+          <strong>DevSecOps &amp; Code Quality:</strong> SonarQube, OWASP Dependency Check, Trivy, Terrascan
+        </div>
+        <div class="skill-row">
+          <strong>Programming &amp; Scripting:</strong> Python, Groovy (Jenkins Pipeline DSL), Bash/Shell Scripting
+        </div>
+        <div class="skill-row">
+          <strong>OS &amp; Networking:</strong> Linux (Red Hat, Ubuntu), Windows Server, DNS, DHCP, TCP/IP, VPC Networking
+        </div>
+      </div>
+    </section>
+
+    <!-- HANDS-ON PRACTICE HIGHLIGHTS -->
+    <section id="highlights" class="resume-card">
+      <h2 class="section-title"><span class="section-ornament">&#10022;</span> Hands-On Practice Highlights</h2>
+      <ul class="resume-bullets">
+        <li>Practiced end-to-end CI/CD workflows in Jenkins and GitHub Actions, including build, test, and deployment stages.</li>
+        <li>Built and deployed containerized applications with Docker; created multi-container setups using Docker Compose.</li>
+        <li>Practiced deploying and managing workloads on Kubernetes, including Services, ConfigMaps/Secrets, RBAC, HPA, and Namespaces; deployed applications using Helm charts.</li>
+        <li>Implemented GitOps-style deployments using ArgoCD for Kubernetes workloads.</li>
+        <li>Provisioned cloud infrastructure as code using Terraform, including modules, remote state (S3 backend), and workspaces.</li>
+        <li>Automated configuration management and application deployment tasks using Ansible playbooks and roles.</li>
+        <li>Practiced infrastructure monitoring and alerting using Prometheus, Grafana, and CloudWatch.</li>
+        <li>Worked hands-on with core AWS services (EC2, S3, IAM, VPC, ELB, Auto Scaling, RDS, Lambda, Route 53) in a lab environment.</li>
+        <li>Explored DevSecOps practices including static code analysis (SonarQube) and vulnerability scanning (Trivy, OWASP).</li>
+        <li>Gained working exposure to Azure and Google Cloud Platform core services alongside AWS.</li>
+      </ul>
+    </section>
+
+    <!-- PRACTICE PROJECTS (SELF-LEARNING LABS) -->
+    <section id="practice-projects" class="resume-card">
+      <h2 class="section-title"><span class="section-ornament">&#10022;</span> Practice Projects (Self-Learning Labs)</h2>
+      <div class="entry-list">
+
+        <article class="entry-item">
+          <div class="entry-header">
+            <h3 class="entry-title">Microservices Deployment with Docker, Kubernetes &amp; ArgoCD</h3>
           </div>
-          <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 tracking-wider">DEVOPS · CLOUD SUPPORT</span>
-        </div>
-      </a>
+          <p class="tools-line"><strong>Tools/Tech:</strong> Docker, Kubernetes, Helm, ArgoCD</p>
+          <ul class="resume-bullets">
+            <li>Containerized a sample microservice application with Docker and deployed it to a Kubernetes cluster.</li>
+            <li>Set up GitOps-based continuous deployment for the cluster using ArgoCD.</li>
+          </ul>
+        </article>
 
-      <!-- Desktop Nav Links -->
-      <nav class="hidden lg:flex items-center gap-1 bg-slate-100/80 dark:bg-[#1C1B19] p-1 rounded-xl border border-slate-200/70 dark:border-slate-800/80" aria-label="Main Navigation">
-        <a href="#about" data-nav="about" class="nav-scroll-link px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-white dark:hover:bg-slate-800/80 transition-all">About</a>
-        <a href="#skills" data-nav="skills" class="nav-scroll-link px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-white dark:hover:bg-slate-800/80 transition-all">Skills</a>
-        <a href="#ai-workflows" data-nav="ai-workflows" class="nav-scroll-link px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-white dark:hover:bg-slate-800/80 transition-all">AI Workflows</a>
-        <a href="#projects" data-nav="projects" class="nav-scroll-link px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-white dark:hover:bg-slate-800/80 transition-all">Projects &amp; Labs</a>
-        <a href="#journey" data-nav="journey" class="nav-scroll-link px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-white dark:hover:bg-slate-800/80 transition-all">Journey</a>
-        <a href="#contact" data-nav="contact" class="nav-scroll-link px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-white dark:hover:bg-slate-800/80 transition-all">Contact</a>
-      </nav>
-
-      <!-- Action Controls -->
-      <div class="flex items-center gap-2">
-        <!-- Quick Command Palette Button -->
-        <button id="openCmdPaletteBtn" type="button" class="flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-mono bg-slate-100 dark:bg-[#1C1B19] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all min-h-[40px]" title="Quick Search &amp; Commands">
-          <i data-lucide="search" class="w-4 h-4 text-teal-600 dark:text-amber-400"></i>
-          <span class="hidden sm:inline">Search</span>
-          <kbd class="hidden md:inline-block px-1.5 py-0.5 text-[10px] bg-white dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">⌘K</kbd>
-        </button>
-
-        <!-- Theme Toggle -->
-        <button id="themeToggleBtn" type="button" class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#1C1B19] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all min-h-[40px] min-w-[40px] flex items-center justify-center" aria-label="Toggle color theme">
-          <i data-lucide="sun" id="themeIconSun" class="w-4 h-4 hidden text-amber-400"></i>
-          <i data-lucide="moon" id="themeIconMoon" class="w-4 h-4 text-cyan-400"></i>
-        </button>
-
-        <!-- Mobile Menu Drawer Button -->
-        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-[#1C1B19] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all min-h-[40px] min-w-[40px] flex items-center justify-center" aria-label="Open navigation menu">
-          <i data-lucide="menu" id="mobileMenuOpenIcon" class="w-5 h-5"></i>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Mobile Slide-Over Navigation Drawer -->
-  <div id="mobileDrawerBackdrop" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200">
-    <div id="mobileDrawerPanel" class="fixed right-0 top-0 bottom-0 w-80 max-w-[85vw] bg-white dark:bg-[#1C1B18] border-l border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between shadow-2xl transform translate-x-full transition-transform duration-200">
-      <div>
-        <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-teal-700 dark:bg-teal-600 flex items-center justify-center text-white font-mono font-bold text-xs">AM</div>
-            <div>
-              <p class="font-bold text-sm text-slate-900 dark:text-white">Aniket Mandale</p>
-              <p class="text-[11px] font-mono text-emerald-700 dark:text-emerald-400">Nagpur, MH, India</p>
-            </div>
+        <article class="entry-item">
+          <div class="entry-header">
+            <h3 class="entry-title">CI/CD Pipeline Automation</h3>
           </div>
-          <button id="closeMobileDrawerBtn" type="button" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
-        </div>
+          <p class="tools-line"><strong>Tools/Tech:</strong> Jenkins, Groovy, GitHub Actions, Git, Maven</p>
+          <ul class="resume-bullets">
+            <li>Configured a Jenkins pipeline using declarative Groovy syntax in a Jenkinsfile to automate build, test, and deployment stages for a sample application.</li>
+            <li>Built a multi-job GitHub Actions workflow for continuous integration.</li>
+          </ul>
+        </article>
 
-        <nav class="mt-5 flex flex-col gap-1.5">
-          <a href="#hero" data-nav="hero" class="mobile-nav-link flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
-            <i data-lucide="terminal" class="w-4 h-4 text-teal-600 dark:text-amber-400"></i>
-            Overview &amp; CLI
-          </a>
-          <a href="#about" data-nav="about" class="mobile-nav-link flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
-            <i data-lucide="cpu" class="w-4 h-4 text-teal-600 dark:text-amber-400"></i>
-            About &amp; Focus Areas
-          </a>
-          <a href="#skills" data-nav="skills" class="mobile-nav-link flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
-            <i data-lucide="layers" class="w-4 h-4 text-teal-600 dark:text-amber-400"></i>
-            Cloud &amp; DevOps Toolkit
-          </a>
-          <a href="#ai-workflows" data-nav="ai-workflows" class="mobile-nav-link flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
-            <i data-lucide="sparkles" class="w-4 h-4 text-teal-600 dark:text-amber-400"></i>
-            AI Workflows
-          </a>
-          <a href="#projects" data-nav="projects" class="mobile-nav-link flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
-            <i data-lucide="folder-git-2" class="w-4 h-4 text-teal-600 dark:text-amber-400"></i>
-            Projects &amp; Practice Labs
-          </a>
-          <a href="#journey" data-nav="journey" class="mobile-nav-link flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
-            <i data-lucide="briefcase" class="w-4 h-4 text-teal-600 dark:text-amber-400"></i>
-            Experience &amp; Education
-          </a>
-          <a href="#contact" data-nav="contact" class="mobile-nav-link flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
-            <i data-lucide="mail" class="w-4 h-4 text-teal-600 dark:text-amber-400"></i>
-            Contact &amp; Links
-          </a>
-        </nav>
-      </div>
+        <article class="entry-item">
+          <div class="entry-header">
+            <h3 class="entry-title">3-Tier Infrastructure Provisioning on AWS</h3>
+          </div>
+          <p class="tools-line"><strong>Tools/Tech:</strong> Terraform, AWS (VPC, EC2, S3, RDS, IAM)</p>
+          <ul class="resume-bullets">
+            <li>Designed and provisioned a 3-tier architecture (web, application, database layers) on AWS using Terraform modules.</li>
+          </ul>
+        </article>
 
-      <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
-        <button type="button" data-copy-email="aniketmandale.professional999@gmail.com" class="copy-email-trigger w-full py-2.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 transition-all">
-          <i data-lucide="copy" class="w-4 h-4"></i>
-          Copy Email Address
-        </button>
-        <div class="grid grid-cols-2 gap-2">
-          <a href="https://github.com/aniketmandale" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center justify-center gap-1.5 hover:border-cyan-500/40 border border-transparent">
-            <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/aniket-mandale-2820111b8/" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center justify-center gap-1.5 hover:border-cyan-500/40 border border-transparent">
-            <i data-lucide="linkedin" class="w-3.5 h-3.5"></i> LinkedIn
-          </a>
-        </div>
+        <article class="entry-item">
+          <div class="entry-header">
+            <h3 class="entry-title">Configuration Management &amp; Deployment Automation</h3>
+          </div>
+          <p class="tools-line"><strong>Tools/Tech:</strong> Ansible, AWS EC2</p>
+          <ul class="resume-bullets">
+            <li>Automated server configuration, package installation, and application deployment using Ansible playbooks and roles.</li>
+          </ul>
+        </article>
+
+        <article class="entry-item">
+          <div class="entry-header">
+            <h3 class="entry-title">Infrastructure Monitoring Practice</h3>
+          </div>
+          <p class="tools-line"><strong>Tools/Tech:</strong> Prometheus, Grafana, CloudWatch</p>
+          <ul class="resume-bullets">
+            <li>Set up monitoring dashboards and alerting rules to track infrastructure and application health.</li>
+          </ul>
+        </article>
+
       </div>
-    </div>
+    </section>
+
+    <!-- PERSONAL PROJECTS -->
+    <section id="personal-projects" class="resume-card">
+      <h2 class="section-title"><span class="section-ornament">&#10022;</span> Personal Projects</h2>
+      <div class="entry-list">
+
+        <article class="entry-item">
+          <div class="entry-header">
+            <h3 class="entry-title">
+              Vishwaas AI – Fake News Detector &nbsp;|&nbsp;
+              <a href="https://github.com/aniketmandale/vishwaas-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </h3>
+          </div>
+          <ul class="resume-bullets">
+            <li>Built an AI-powered verification tool using Python to analyze forwarded text messages and screenshots.</li>
+            <li>Implemented logic to process user inputs across multiple Indian languages to help users assess the authenticity of regional claims.</li>
+          </ul>
+        </article>
+
+        <article class="entry-item">
+          <div class="entry-header">
+            <h3 class="entry-title">
+              Cloud DevOps Practice Academy &nbsp;|&nbsp;
+              <a href="https://github.com/aniketmandale/Cloud-DevOps-Practice-Academy" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </h3>
+          </div>
+          <ul class="resume-bullets">
+            <li>Developed an interactive, quiz-based platform to help entry-level engineers practice core DevOps concepts for technical interviews.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- INTERNSHIP EXPERIENCE -->
+    <section id="experience" class="resume-card">
+      <h2 class="section-title"><span class="section-ornament">&#10022;</span> Internship Experience</h2>
+      <article class="entry-item">
+        <div class="entry-header">
+          <h3 class="entry-title">Junior Network Engineer Intern, Xceller IT Services, Nagpur</h3>
+          <span class="entry-date">December 2024 – June 2025</span>
+        </div>
+        <ul class="resume-bullets" style="margin-top: 0.5rem;">
+          <li>Built foundational Linux and systems administration skills through hands-on OS troubleshooting, updates, and hardware maintenance — the same fundamentals now applied to DevOps environments.</li>
+          <li>Administered user permissions, network protocols, and system configurations across Red Hat Enterprise Linux and Windows Server environments, directly reinforcing the Linux and networking base needed for cloud infrastructure work.</li>
+          <li>Tracked, documented, and resolved infrastructure support requests using Freshdesk, developing the incident-handling and root-cause discipline central to production support and on-call DevOps work.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="resume-card">
+      <h2 class="section-title"><span class="section-ornament">&#10022;</span> Education</h2>
+      <ul class="resume-bullets">
+        <li>B.Tech, Computer Science and Engineering — G H Raisoni College of Engineering and Management (Autonomous)</li>
+        <li>H.S.C (12th) — MSB Board</li>
+        <li>S.S.C (10th) — St. Xavier's (CBSE)</li>
+      </ul>
+    </section>
+
   </div>
 
-  <!-- Main Content Container -->
-  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-12 pb-20 space-y-20 sm:space-y-28">
-
-    <!-- ==================== 1. HERO SECTION ==================== -->
-    <section id="hero" class="scroll-mt-20">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        
-        <!-- Left Column: Intro, Tagline, Badges & CTAs -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-200/70 dark:bg-stone-800/80 border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 text-xs font-mono">
-            <span class="font-semibold">// ASPIRING DEVOPS &amp; CLOUD ENGINEER</span>
-            <span class="text-stone-400">•</span>
-            <span class="inline-flex items-center gap-1 text-amber-700 dark:text-amber-300 font-medium">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-500"></i> Nagpur, India
-            </span>
-          </div>
-
-          <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.12] text-stone-900 dark:text-white">
-            Building reliable <span class="prism-text-gradient">cloud deployments</span> and automated pipelines.
-          </h1>
-
-          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-            Transitioning from an IT infrastructure and network engineering internship into DevOps, backed by self-driven hands-on practice across <strong class="font-semibold text-slate-900 dark:text-white">AWS, containers, CI/CD, and infrastructure automation</strong>. Primary hands-on focus in AWS, with foundational working exposure to Microsoft Azure and Google Cloud Platform.
-          </p>
-
-          <!-- Interactive Hero Highlights / Badges -->
-          <div>
-            <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2.5">Click a focus badge to filter toolkit &amp; labs:</p>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <button type="button" data-focus-filter="cloud" class="hero-badge-btn group text-left p-3.5 rounded-2xl bg-white dark:bg-[#1C1B19] border border-stone-200/90 dark:border-stone-800 hover:border-teal-600 dark:hover:border-teal-400 transition-all shadow-sm">
-                <div class="flex items-center justify-between mb-1.5">
-                  <i data-lucide="cloud" class="w-4 h-4 text-teal-700 dark:text-teal-400 group-hover:scale-110 transition-transform"></i>
-                  <span class="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Hands-on Lab</span>
-                </div>
-                <p class="text-xs font-bold text-stone-900 dark:text-stone-100">AWS Core Services</p>
-              </button>
-
-              <button type="button" data-focus-filter="containers" class="hero-badge-btn group text-left p-3.5 rounded-2xl bg-white dark:bg-[#1C1B19] border border-stone-200/90 dark:border-stone-800 hover:border-teal-600 dark:hover:border-teal-400 transition-all shadow-sm">
-                <div class="flex items-center justify-between mb-1.5">
-                  <i data-lucide="boxes" class="w-4 h-4 text-teal-700 dark:text-teal-400 group-hover:scale-110 transition-transform"></i>
-                  <span class="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Practiced</span>
-                </div>
-                <p class="text-xs font-bold text-stone-900 dark:text-stone-100">Kubernetes &amp; ArgoCD</p>
-              </button>
-
-              <button type="button" data-focus-filter="iac" class="hero-badge-btn group text-left p-3.5 rounded-2xl bg-white dark:bg-[#1C1B19] border border-stone-200/90 dark:border-stone-800 hover:border-teal-600 dark:hover:border-teal-400 transition-all shadow-sm">
-                <div class="flex items-center justify-between mb-1.5">
-                  <i data-lucide="file-code-2" class="w-4 h-4 text-teal-700 dark:text-teal-400 group-hover:scale-110 transition-transform"></i>
-                  <span class="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Practiced</span>
-                </div>
-                <p class="text-xs font-bold text-stone-900 dark:text-stone-100">Terraform IaC</p>
-              </button>
-
-              <button type="button" data-focus-filter="monitoring" class="hero-badge-btn group text-left p-3.5 rounded-2xl bg-white dark:bg-[#1C1B19] border border-stone-200/90 dark:border-stone-800 hover:border-teal-600 dark:hover:border-teal-400 transition-all shadow-sm">
-                <div class="flex items-center justify-between mb-1.5">
-                  <i data-lucide="activity" class="w-4 h-4 text-teal-700 dark:text-teal-400 group-hover:scale-110 transition-transform"></i>
-                  <span class="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Configured</span>
-                </div>
-                <p class="text-xs font-bold text-stone-900 dark:text-stone-100">Prometheus &amp; Grafana</p>
-              </button>
-            </div>
-          </div>
-
-          <!-- Primary CTA Buttons -->
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#projects" data-nav="projects" class="nav-scroll-link px-5 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500 text-white font-semibold text-sm flex items-center gap-2 shadow-lg shadow-emerald-600/25 transition-all min-h-[44px]">
-              <i data-lucide="rocket" class="w-4 h-4"></i>
-              Explore Projects &amp; Labs
-            </a>
-            <button type="button" data-copy-email="aniketmandale.professional999@gmail.com" class="copy-email-trigger px-4 py-3 rounded-xl bg-white dark:bg-[#1C1B19] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 font-medium text-sm flex items-center gap-2 transition-all min-h-[44px]">
-              <i data-lucide="copy" class="w-4 h-4 text-teal-600 dark:text-amber-400"></i>
-              <span>Copy Email</span>
-            </button>
-            <a href="https://github.com/aniketmandale" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white dark:bg-[#1C1B19] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-teal-600 dark:text-amber-400 transition-all min-h-[44px] min-w-[44px] flex items-center justify-center" aria-label="GitHub Profile" title="GitHub (@aniketmandale)">
-              <i data-lucide="github" class="w-5 h-5"></i>
-            </a>
-            <a href="https://www.linkedin.com/in/aniket-mandale-2820111b8/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white dark:bg-[#1C1B19] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 hover:text-teal-600 dark:text-amber-400 transition-all min-h-[44px] min-w-[44px] flex items-center justify-center" aria-label="LinkedIn Profile" title="LinkedIn Profile">
-              <i data-lucide="linkedin" class="w-5 h-5"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Right Column: Interactive DevOps CLI & Cloud Status Console -->
-        <div class="lg:col-span-5">
-          <div class="rounded-2xl bg-[#1C1B18] border border-slate-800 shadow-2xl overflow-hidden text-slate-200">
-            <!-- Terminal Top Bar -->
-            <div class="px-4 py-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
-                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
-                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
-                <span class="ml-2 text-xs font-mono text-slate-400">aniket@cloud-ops:~ (interactive)</span>
-              </div>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">bash</span>
-            </div>
-
-            <!-- Quick Command Chips (Scrollable on Mobile) -->
-            <div class="px-3 py-2 bg-slate-950/60 border-b border-slate-800/80 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              <span class="text-[10px] font-mono text-slate-500 shrink-0 mr-1">Run:</span>
-              <button type="button" data-cmd="whoami" class="term-cmd-chip shrink-0 px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800/90 hover:bg-cyan-500/20 hover:text-cyan-300 text-slate-300 border border-slate-700/70 transition-colors">whoami</button>
-              <button type="button" data-cmd="terraform plan" class="term-cmd-chip shrink-0 px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800/90 hover:bg-cyan-500/20 hover:text-cyan-300 text-slate-300 border border-slate-700/70 transition-colors">terraform plan</button>
-              <button type="button" data-cmd="kubectl get pods" class="term-cmd-chip shrink-0 px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800/90 hover:bg-cyan-500/20 hover:text-cyan-300 text-slate-300 border border-slate-700/70 transition-colors">kubectl get pods</button>
-              <button type="button" data-cmd="skills --cloud" class="term-cmd-chip shrink-0 px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800/90 hover:bg-cyan-500/20 hover:text-cyan-300 text-slate-300 border border-slate-700/70 transition-colors">skills --cloud</button>
-              <button type="button" data-cmd="contact" class="term-cmd-chip shrink-0 px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800/90 hover:bg-cyan-500/20 hover:text-cyan-300 text-slate-300 border border-slate-700/70 transition-colors">contact</button>
-              <button type="button" data-cmd="clear" class="term-cmd-chip shrink-0 px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800/90 hover:bg-rose-500/20 hover:text-rose-300 text-slate-400 border border-slate-700/70 transition-colors">clear</button>
-            </div>
-
-            <!-- Terminal Output Log -->
-            <div id="terminalOutput" class="p-4 font-mono text-xs space-y-3 h-64 sm:h-72 overflow-y-auto leading-relaxed">
-              <div>
-                <span class="text-emerald-400">aniket@cloud-ops</span>:<span class="text-cyan-400">~</span>$ <span class="text-white">whoami --profile</span>
-                <div class="mt-1.5 pl-3 border-l-2 border-cyan-500/40 text-slate-300 space-y-1">
-                  <p><span class="text-cyan-400">Name:</span> Aniket Mandale</p>
-                  <p><span class="text-cyan-400">Role:</span> Aspiring DevOps &amp; Cloud Support Engineer</p>
-                  <p><span class="text-cyan-400">Degree:</span> B.Tech in Computer Science &amp; Engineering</p>
-                  <p><span class="text-cyan-400">Experience:</span> Jr. Network Engineer Intern @ Xceller IT Services (Dec 2024 – Jun 2025)</p>
-                  <p><span class="text-cyan-400">Primary Cloud:</span> AWS (15+ Core Services) + Azure &amp; GCP exposure</p>
-                </div>
-              </div>
-              <div class="text-slate-400 text-[11px]">
-                Tip: Tap any command button above or type <span class="text-cyan-400">help</span> below.
-              </div>
-            </div>
-
-            <!-- Terminal Input Bar -->
-            <form id="terminalForm" class="px-4 py-2.5 bg-slate-900/95 border-t border-slate-800 flex items-center gap-2">
-              <span class="font-mono text-xs text-emerald-400 shrink-0">aniket@cloud-ops:~$</span>
-              <input id="terminalInput" type="text" placeholder="Type a command (help, whoami, labs)..." autocomplete="off" class="w-full bg-transparent text-xs font-mono text-white placeholder-slate-500 focus:outline-none" />
-              <button type="submit" class="px-2.5 py-1 rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-mono text-[11px] shrink-0 transition-colors">Run</button>
-            </form>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ==================== 2. ABOUT & SYSTEMS FOUNDATION ==================== -->
-    <section id="about" class="scroll-mt-20 space-y-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800/80 pb-5">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-widest text-emerald-700 dark:text-emerald-400">// 01 · ABOUT &amp; ARCHITECTURE PILLARS</span>
-          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Systems &amp; Automation Foundation</h2>
-        </div>
-        <div class="inline-flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-[#1C1B19] px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 self-start md:self-auto">
-          <i data-lucide="network" class="w-4 h-4 text-teal-600 dark:text-amber-400"></i>
-          <span>Linux · Networking · Cloud IaC · CI/CD</span>
-        </div>
-      </div>
-
-      <!-- Bio Card + Interactive Blueprint Switcher -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <!-- Bio Narrative -->
-        <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-[#1C1B19] border-2 border-stone-300 dark:border-stone-700 p-6 flex flex-col justify-between shadow-sm">
-          <div class="space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-teal-500/10 text-teal-800 dark:text-teal-300 border border-teal-600/30 text-xs font-mono font-semibold">
-              <i data-lucide="shield-check" class="w-4 h-4"></i>
-              Systems, Cloud &amp; Security-Minded Engineer
-            </div>
-            <p class="text-sm sm:text-base text-stone-700 dark:text-stone-300 leading-relaxed">
-              Rather than traditional application-heavy software development, my focus has always been on how <strong class="text-stone-900 dark:text-white font-semibold">networks, Linux systems, and cloud environments operate and stay secure under the hood</strong>—using Python and Bash specifically for practical scripting and infrastructure automation.
-            </p>
-            <p class="text-sm sm:text-base text-stone-700 dark:text-stone-300 leading-relaxed">
-              During my network engineering internship at <strong class="text-stone-900 dark:text-white font-semibold">Xceller IT Services</strong>, I collaborated with my team to manage and troubleshoot <strong class="text-stone-900 dark:text-white font-semibold">30–50+ company workstations</strong> and designed server/router routing topologies in <strong class="text-stone-900 dark:text-white font-semibold">Cisco Packet Tracer</strong>. Wanting greater technical depth beyond day-to-day desk support, I moved into <strong class="text-stone-900 dark:text-white font-semibold">DevOps and Cloud Infrastructure</strong>—combining my networking and security curiosity with automated CI/CD, Terraform IaC, and hardened AWS deployments.
-            </p>
-          </div>
-
-          <div class="mt-6 pt-5 border-t-2 border-stone-200 dark:border-stone-800 grid grid-cols-2 gap-3 text-xs">
-            <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-900/90 border border-stone-300 dark:border-stone-700">
-              <span class="text-stone-500 dark:text-stone-400 font-mono block text-[10px] uppercase">Real-World Support</span>
-              <span class="font-bold text-stone-900 dark:text-stone-100 mt-0.5 block">30–50+ Systems &amp; Routing</span>
-            </div>
-            <div class="p-3 rounded-xl bg-stone-50 dark:bg-stone-900/90 border border-stone-300 dark:border-stone-700">
-              <span class="text-stone-500 dark:text-stone-400 font-mono block text-[10px] uppercase">Core Direction</span>
-              <span class="font-bold text-stone-900 dark:text-stone-100 mt-0.5 block">Cloud DevOps &amp; Security</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3 Core Engineering Focus Areas + Live Interactive Diagram -->
-        <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-[#1C1B19] border-2 border-stone-300 dark:border-stone-700 p-6 flex flex-col justify-between shadow-sm space-y-5">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <h3 class="text-sm font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Core Engineering Focus Areas</h3>
-              <span class="text-[11px] font-mono text-emerald-700 dark:text-emerald-400">Tap a pillar to inspect pipeline</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <button type="button" data-pillar="iac" class="pillar-card-btn text-left p-4 rounded-xl border-2 border-teal-700 dark:border-teal-500 bg-teal-500/5 dark:bg-teal-500/10 transition-all">
-                <div class="w-8 h-8 rounded-lg bg-teal-500/15 text-teal-700 dark:text-teal-300 flex items-center justify-center mb-2.5">
-                  <i data-lucide="blocks" class="w-4 h-4"></i>
-                </div>
-                <h4 class="font-bold text-sm text-stone-900 dark:text-white">Infrastructure as Code</h4>
-                <p class="mt-1 text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
-                  Provision repeatable resources on AWS using modular Terraform and remote state.
-                </p>
-              </button>
-
-              <button type="button" data-pillar="cicd" class="pillar-card-btn text-left p-4 rounded-xl border border-stone-200 dark:border-stone-800 hover:border-teal-600/50 bg-stone-50/60 dark:bg-stone-900/40 transition-all">
-                <div class="w-8 h-8 rounded-lg bg-stone-200/80 dark:bg-stone-800 text-teal-700 dark:text-teal-300 flex items-center justify-center mb-2.5">
-                  <i data-lucide="git-branch-plus" class="w-4 h-4"></i>
-                </div>
-                <h4 class="font-bold text-sm text-stone-900 dark:text-white">Continuous Delivery</h4>
-                <p class="mt-1 text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
-                  Automate build and deploy workflows via Jenkins and GitHub Actions pipelines.
-                </p>
-              </button>
-
-              <button type="button" data-pillar="observability" class="pillar-card-btn text-left p-4 rounded-xl border border-stone-200 dark:border-stone-800 hover:border-teal-600/50 bg-stone-50/60 dark:bg-stone-900/40 transition-all">
-                <div class="w-8 h-8 rounded-lg bg-stone-200/80 dark:bg-stone-800 text-teal-700 dark:text-teal-300 flex items-center justify-center mb-2.5">
-                  <i data-lucide="gauge" class="w-4 h-4"></i>
-                </div>
-                <h4 class="font-bold text-sm text-stone-900 dark:text-stone-300 leading-relaxed">Observable Systems</h4>
-                <p class="mt-1 text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
-                  Track infrastructure metrics and alerts using Prometheus, Grafana, and CloudWatch.
-                </p>
-              </button>
-            </div>
-          </div>
-
-          <!-- Dynamic Visual Architecture Flow Box -->
-          <div id="pillarDiagramContainer" class="p-4 rounded-xl bg-slate-950 text-slate-200 border border-slate-800 font-mono text-xs">
-            <!-- Populated dynamically via JS -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 3. TECHNICAL SKILLS & TOOLKIT ==================== -->
-    <section id="skills" class="scroll-mt-20 space-y-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800/80 pb-5">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-widest text-emerald-700 dark:text-emerald-400">// 02 · TECHNICAL SKILLS &amp; TOOLKIT</span>
-          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Cloud, Containers &amp; Automation Stack</h2>
-        </div>
-
-        <!-- Skill Search Box -->
-        <div class="relative w-full md:w-72">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input id="skillSearchInput" type="text" placeholder="Filter skills (e.g. EKS, VPC, Ansible)..." class="w-full pl-9 pr-8 py-2.5 rounded-xl text-xs bg-white dark:bg-[#1C1B19] border-2 border-stone-300 dark:border-stone-700 text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:border-cyan-500 transition-colors" />
-          <button id="clearSkillSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
-            <i data-lucide="x-circle" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Category Filter Pills (Swipeable on Mobile) -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="skillCategoryTabs">
-        <button type="button" data-skill-cat="all" class="skill-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-700 dark:bg-teal-600 text-white border-2 border-teal-700 dark:border-teal-500 shadow-sm transition-all">All Categories (6)</button>
-        <button type="button" data-skill-cat="cloud" class="skill-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white dark:bg-[#1C1B19] text-stone-700 dark:text-stone-200 border-2 border-stone-300 dark:border-stone-700 hover:border-teal-600 transition-all">Cloud Platforms</button>
-        <button type="button" data-skill-cat="containers" class="skill-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white dark:bg-[#1C1B19] text-stone-700 dark:text-stone-200 border-2 border-stone-300 dark:border-stone-700 hover:border-teal-600 transition-all">Containers &amp; K8s</button>
-        <button type="button" data-skill-cat="cicd" class="skill-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white dark:bg-[#1C1B19] text-stone-700 dark:text-stone-200 border-2 border-stone-300 dark:border-stone-700 hover:border-teal-600 transition-all">CI/CD &amp; Git</button>
-        <button type="button" data-skill-cat="iac" class="skill-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white dark:bg-[#1C1B19] text-stone-700 dark:text-stone-200 border-2 border-stone-300 dark:border-stone-700 hover:border-teal-600 transition-all">IaC &amp; Config Mgmt</button>
-        <button type="button" data-skill-cat="monitoring" class="skill-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white dark:bg-[#1C1B19] text-stone-700 dark:text-stone-200 border-2 border-stone-300 dark:border-stone-700 hover:border-teal-600 transition-all">Monitoring &amp; Logging</button>
-        <button type="button" data-skill-cat="systems" class="skill-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white dark:bg-[#1C1B19] text-stone-700 dark:text-stone-200 border-2 border-stone-300 dark:border-stone-700 hover:border-teal-600 transition-all">Programming, OS &amp; Security</button>
-      </div>
-
-      <!-- Dynamic Skills Grid -->
-      <div id="skillsGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Populated via JS -->
-      </div>
-    </section>
-
-    <!-- ==================== 4. WHERE AI FITS INTO MY WORKFLOW ==================== -->
-    <section id="ai-workflows" class="scroll-mt-20 space-y-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800/80 pb-5">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-widest text-emerald-700 dark:text-emerald-400">// 03 · AI-ASSISTED ENGINEERING</span>
-          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Where AI Fits Into My Workflow</h2>
-        </div>
-        <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-xl self-start md:self-auto">
-          Force Multiplier + Manual Verification
-        </span>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Left: Two AI Pillars from Portfolio -->
-        <div class="lg:col-span-5 space-y-4">
-          <div class="p-5 rounded-2xl bg-white dark:bg-[#1C1B19] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-semibold">Application Build</span>
-              <i data-lucide="shield-check" class="w-4 h-4 text-teal-600 dark:text-amber-400"></i>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Vishwaas AI — Regional Verification Utility</h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Built a fake news verification utility in Python targeting regional dialect claims across India—processing forwarded text messages and screenshots across multiple Indian languages to help users evaluate authenticity.
-            </p>
-          </div>
-
-          <div class="p-5 rounded-2xl bg-white dark:bg-[#1C1B19] border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-mono text-xs font-semibold">Day-to-Day Operations</span>
-              <i data-lucide="terminal-square" class="w-4 h-4 text-indigo-500"></i>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Pragmatic DevOps Acceleration</h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Uses generative AI as a force multiplier to draft initial <strong class="text-slate-900 dark:text-white">Terraform definitions</strong>, construct <strong class="text-slate-900 dark:text-white">Bash automation boilerplate</strong>, synthesize <strong class="text-slate-900 dark:text-white">log regex filters</strong>, and analyze <strong class="text-slate-900 dark:text-white">error traces</strong>—always paired with strict manual verification and testing of all generated code.
-            </p>
-          </div>
-        </div>
-
-        <!-- Right: Interactive AI DevOps Use-Case Switcher -->
-        <div class="lg:col-span-7 rounded-2xl bg-[#1C1B18] border border-slate-800 p-5 sm:p-6 flex flex-col justify-between text-slate-200 shadow-xl">
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800">
-              <span class="text-xs font-mono text-slate-400">Interactive Workflow Inspector:</span>
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" data-ai-tab="terraform" class="ai-workflow-tab px-3 py-1.5 rounded-lg text-xs font-mono bg-teal-700 dark:bg-teal-600 text-white font-semibold transition-all">1. Terraform Draft</button>
-                <button type="button" data-ai-tab="bash" class="ai-workflow-tab px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">2. Bash Automation</button>
-                <button type="button" data-ai-tab="regex" class="ai-workflow-tab px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">3. Log Regex &amp; Trace</button>
-              </div>
-            </div>
-
-            <div id="aiWorkflowDisplay" class="mt-4 space-y-3 font-mono text-xs">
-              <!-- Populated dynamically via JS -->
-            </div>
-          </div>
-
-          <div class="mt-5 pt-3 border-t border-slate-800/90 flex items-center justify-between text-[11px] font-mono text-slate-400">
-            <span class="flex items-center gap-1.5">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
-              Human-in-the-loop: Every snippet validated via `terraform validate`, shellcheck, or sandbox test
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 5. PROJECTS & PRACTICE LABS ==================== -->
-    <section id="projects" class="scroll-mt-20 space-y-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800/80 pb-5">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-widest text-emerald-700 dark:text-emerald-400">// 04 · HANDS-ON ENGINEERING</span>
-          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Personal Projects &amp; Self-Learning Labs</h2>
-        </div>
-
-        <!-- Filter Tabs -->
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <button type="button" data-proj-filter="all" class="proj-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-700 dark:bg-teal-600 text-white transition-all">All Work (7)</button>
-          <button type="button" data-proj-filter="personal" class="proj-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white dark:bg-[#1C1B19] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all">Personal Projects (2)</button>
-          <button type="button" data-proj-filter="lab" class="proj-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white dark:bg-[#1C1B19] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all">Practice Labs (5)</button>
-        </div>
-      </div>
-
-      <!-- Projects & Labs Cards Grid -->
-      <div id="projectsGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Populated dynamically via JS -->
-      </div>
-    </section>
-
-    <!-- ==================== 6. EXPERIENCE & EDUCATION ("JOURNEY") ==================== -->
-    <section id="journey" class="scroll-mt-20 space-y-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800/80 pb-5">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-widest text-emerald-700 dark:text-emerald-400">// 05 · CAREER &amp; ACADEMICS</span>
-          <h2 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Experience &amp; Education Journey</h2>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Work Experience Column -->
-        <div class="lg:col-span-6 space-y-4">
-          <div class="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300">
-            <i data-lucide="briefcase" class="w-4 h-4 text-teal-700 dark:text-teal-400"></i>
-            <span>Industry Experience</span>
-          </div>
-
-          <div class="relative rounded-2xl bg-white dark:bg-[#1C1B19] border-2 border-stone-300 dark:border-stone-700 p-6 shadow-sm overflow-hidden">
-            <div class="absolute top-0 left-0 bottom-0 w-1.5 bg-teal-700 dark:bg-teal-500"></div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-teal-500/10 text-teal-800 dark:text-teal-300 border border-teal-600/30">
-                Dec 2024 – Jun 2025
-              </span>
-              <span class="text-xs font-mono text-stone-500 dark:text-stone-400 flex items-center gap-1">
-                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-teal-700 dark:text-teal-400"></i> Nagpur, Maharashtra, India
-              </span>
-            </div>
-
-            <h3 class="mt-3 text-xl font-bold text-stone-900 dark:text-white">Junior Network Engineer Intern</h3>
-            <p class="text-sm font-semibold text-teal-700 dark:text-teal-400 mt-0.5">Xceller IT Services</p>
-
-            <ul class="mt-3.5 space-y-2 text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
-              <li class="flex items-start gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-teal-700 dark:bg-teal-400 mt-2 shrink-0"></span>
-                <span>Collaborated with the IT infrastructure team to manage, configure, and maintain <strong class="text-stone-900 dark:text-white font-semibold">30–50+ company computers and endpoints</strong>.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-teal-700 dark:bg-teal-400 mt-2 shrink-0"></span>
-                <span>Designed and simulated structured <strong class="text-stone-900 dark:text-white font-semibold">routing and switching topologies in Cisco Packet Tracer</strong> across servers, routers, and LAN subnets.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-teal-700 dark:bg-teal-400 mt-2 shrink-0"></span>
-                <span>Resolved day-to-day hardware, OS, DNS, DHCP, and TCP/IP connectivity issues across Linux and Windows environments.</span>
-              </li>
-            </ul>
-
-            <div class="mt-5 pt-4 border-t-2 border-stone-200 dark:border-stone-800 flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border border-stone-300 dark:border-stone-700">30–50+ Endpoints</span>
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border border-stone-300 dark:border-stone-700">Cisco Packet Tracer</span>
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border border-stone-300 dark:border-stone-700">Routing &amp; Switching</span>
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 border border-stone-300 dark:border-stone-700">DNS &amp; DHCP Troubleshooting</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Education Timeline Column -->
-        <div class="lg:col-span-6 space-y-4">
-          <div class="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300">
-            <i data-lucide="graduation-cap" class="w-4 h-4 text-teal-700 dark:text-teal-400"></i>
-            <span>Academic Credentials</span>
-          </div>
-
-          <div class="space-y-3.5">
-            <!-- B.Tech -->
-            <div class="rounded-2xl bg-white dark:bg-[#1C1B19] border-2 border-stone-300 dark:border-stone-700 p-5 shadow-sm flex items-center gap-4">
-              <div class="w-16 h-12 rounded-xl bg-teal-500/10 text-teal-800 dark:text-teal-300 flex items-center justify-center shrink-0 font-mono font-bold text-xs border-2 border-teal-700/30 dark:border-teal-500/40">
-                B.Tech
-              </div>
-              <div class="min-w-0 flex-1">
-                <h3 class="text-sm sm:text-base font-bold text-stone-900 dark:text-white leading-snug">B.Tech in Computer Science &amp; Engineering</h3>
-                <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 mt-0.5">G H Raisoni College of Engineering and Management (Autonomous)</p>
-              </div>
-            </div>
-
-            <!-- H.S.C -->
-            <div class="rounded-2xl bg-white dark:bg-[#1C1B19] border-2 border-stone-300 dark:border-stone-700 p-5 shadow-sm flex items-center gap-4">
-              <div class="w-16 h-12 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 flex items-center justify-center shrink-0 font-mono font-bold text-xs border-2 border-stone-300 dark:border-stone-600">
-                H.S.C
-              </div>
-              <div class="min-w-0 flex-1">
-                <h3 class="text-sm sm:text-base font-bold text-stone-900 dark:text-white leading-snug">Higher Secondary Certificate — 12th</h3>
-                <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 mt-0.5">H &amp; T Jr. College (MSBSHSE)</p>
-              </div>
-            </div>
-
-            <!-- S.S.C -->
-            <div class="rounded-2xl bg-white dark:bg-[#1C1B19] border-2 border-stone-300 dark:border-stone-700 p-5 shadow-sm flex items-center gap-4">
-              <div class="w-16 h-12 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 flex items-center justify-center shrink-0 font-mono font-bold text-xs border-2 border-stone-300 dark:border-stone-600">
-                S.S.C
-              </div>
-              <div class="min-w-0 flex-1">
-                <h3 class="text-sm sm:text-base font-bold text-stone-900 dark:text-white leading-snug">Secondary School Certificate — 10th</h3>
-                <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 mt-0.5">St. Xavier's (CBSE)</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 7. CONTACT & DIRECT CHANNELS ==================== -->
-    <section id="contact" class="scroll-mt-20">
-      <div class="rounded-3xl bg-gradient-to-br from-[#1C1917] via-[#1F2421] to-[#231F20] border-2 border-stone-700 p-6 sm:p-10 text-white shadow-2xl relative overflow-hidden">
-        <div class="max-w-4xl space-y-6">
-          <span class="inline-block px-3 py-1 rounded-full bg-teal-500/15 text-teal-300 font-mono text-xs border border-teal-500/30">
-            // 06 · LET'S CONNECT
-          </span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
-            Ready to contribute to Cloud, DevOps &amp; Infrastructure teams.
-          </h2>
-          <p class="text-sm sm:text-base text-stone-300 leading-relaxed max-w-2xl">
-            Based in <strong class="text-white">Nagpur, Maharashtra, India</strong>. Reach out directly via email or explore my repositories and professional profile on GitHub and LinkedIn.
-          </p>
-
-          <!-- Email Card with Copy & Mailto -->
-          <div class="p-4 sm:p-5 rounded-2xl bg-stone-900/90 border-2 border-stone-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-center gap-3.5 min-w-0">
-              <div class="w-11 h-11 rounded-xl bg-teal-500/15 text-teal-300 border border-teal-500/30 flex items-center justify-center shrink-0">
-                <i data-lucide="mail" class="w-5 h-5"></i>
-              </div>
-              <div class="min-w-0">
-                <span class="text-[10px] font-mono uppercase tracking-wider text-stone-400 block">Direct Email</span>
-                <p class="text-xs sm:text-sm font-mono text-white truncate">aniketmandale.professional999@gmail.com</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-2.5 shrink-0">
-              <button type="button" data-copy-email="aniketmandale.professional999@gmail.com" class="copy-email-trigger px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white font-semibold text-xs flex items-center gap-1.5 transition-all">
-                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                <span>Copy Email</span>
-              </button>
-              <a href="mailto:aniketmandale.professional999@gmail.com" class="px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-white font-medium text-xs flex items-center gap-1.5 border border-stone-600 transition-all">
-                <i data-lucide="send" class="w-3.5 h-3.5 text-teal-300"></i>
-                <span>Send Email</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Social Profile Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <a href="https://www.linkedin.com/in/aniket-mandale-2820111b8/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-stone-900/80 hover:bg-stone-900 border-2 border-stone-700 hover:border-teal-500/60 flex items-center justify-between group transition-all">
-              <div class="flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-300 border border-teal-500/30 flex items-center justify-center">
-                  <i data-lucide="linkedin" class="w-4 h-4"></i>
-                </div>
-                <div>
-                  <p class="text-sm font-bold text-white">LinkedIn</p>
-                  <p class="text-xs font-mono text-stone-400">in/aniket-mandale-2820111b8</p>
-                </div>
-              </div>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-stone-400 group-hover:text-teal-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
-            </a>
-
-            <a href="https://github.com/aniketmandale?tab=repositories" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-stone-900/80 hover:bg-stone-900 border-2 border-stone-700 hover:border-teal-500/60 flex items-center justify-between group transition-all">
-              <div class="flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-300 border border-teal-500/30 flex items-center justify-center">
-                  <i data-lucide="github" class="w-4 h-4"></i>
-                </div>
-                <div>
-                  <p class="text-sm font-bold text-white">GitHub Repositories</p>
-                  <p class="text-xs font-mono text-stone-400">github.com/aniketmandale</p>
-                </div>
-              </div>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 text-stone-400 group-hover:text-teal-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
-    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <p class="font-mono">© 2026 Aniket Mandale · DevOps &amp; Cloud Support Portfolio</p>
-      <div class="flex items-center gap-4">
-        <a href="https://www.aniketmandale.in/" target="_blank" rel="noopener noreferrer" class="hover:text-teal-600 dark:text-amber-400 transition-colors">aniketmandale.in</a>
-        <a href="https://github.com/aniketmandale" target="_blank" rel="noopener noreferrer" class="hover:text-teal-600 dark:text-amber-400 transition-colors">GitHub</a>
-        <a href="https://www.linkedin.com/in/aniket-mandale-2820111b8/" target="_blank" rel="noopener noreferrer" class="hover:text-teal-600 dark:text-amber-400 transition-colors">LinkedIn</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Mobile Bottom Quick-Navigation Bar (Thumb-Friendly Mobile UI) -->
-  <nav class="md:hidden fixed bottom-3 left-3 right-3 z-40 bg-white/95 dark:bg-[#1C1B18]/95 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl px-2 py-1.5 flex items-center justify-around" aria-label="Mobile Bottom Navigation">
-    <a href="#hero" data-nav="hero" class="mobile-bottom-link flex flex-col items-center py-1 px-2.5 rounded-xl text-emerald-700 dark:text-emerald-400">
-      <i data-lucide="terminal" class="w-4 h-4"></i>
-      <span class="text-[10px] font-medium mt-0.5">Home</span>
-    </a>
-    <a href="#skills" data-nav="skills" class="mobile-bottom-link flex flex-col items-center py-1 px-2.5 rounded-xl text-slate-500 dark:text-slate-400">
-      <i data-lucide="layers" class="w-4 h-4"></i>
-      <span class="text-[10px] font-medium mt-0.5">Skills</span>
-    </a>
-    <a href="#projects" data-nav="projects" class="mobile-bottom-link flex flex-col items-center py-1 px-2.5 rounded-xl text-slate-500 dark:text-slate-400">
-      <i data-lucide="folder-git-2" class="w-4 h-4"></i>
-      <span class="text-[10px] font-medium mt-0.5">Labs</span>
-    </a>
-    <a href="#journey" data-nav="journey" class="mobile-bottom-link flex flex-col items-center py-1 px-2.5 rounded-xl text-slate-500 dark:text-slate-400">
-      <i data-lucide="briefcase" class="w-4 h-4"></i>
-      <span class="text-[10px] font-medium mt-0.5">Journey</span>
-    </a>
-    <a href="#contact" data-nav="contact" class="mobile-bottom-link flex flex-col items-center py-1 px-2.5 rounded-xl text-slate-500 dark:text-slate-400">
-      <i data-lucide="mail" class="w-4 h-4"></i>
-      <span class="text-[10px] font-medium mt-0.5">Contact</span>
-    </a>
-  </nav>
-
-  <!-- Project / Lab Architecture Deep-Dive Modal -->
-  <div id="projectModalBackdrop" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-white dark:bg-[#1C1B18] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl p-5 sm:p-6 space-y-5">
-      <div class="flex items-start justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
-        <div>
-          <span id="modalProjCategory" class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-emerald-700 dark:text-emerald-400 border border-cyan-500/20"></span>
-          <h3 id="modalProjTitle" class="text-xl font-bold text-slate-900 dark:text-white mt-2"></h3>
-        </div>
-        <button id="closeProjectModalBtn" type="button" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <p id="modalProjDesc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
-
-      <div>
-        <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Architecture &amp; Implementation Pipeline</h4>
-        <div id="modalProjFlow" class="p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-cyan-300 space-y-2"></div>
-      </div>
-
-      <div>
-        <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Technologies &amp; Concepts Used</h4>
-        <div id="modalProjTags" class="flex flex-wrap gap-1.5"></div>
-      </div>
-
-      <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
-        <a id="modalProjLink" href="https://github.com/aniketmandale" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500 text-white font-semibold text-xs inline-flex items-center gap-2 transition-all">
-          <i data-lucide="github" class="w-4 h-4"></i>
-          <span>Explore on GitHub</span>
-        </a>
-        <button id="closeProjectModalFooterBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">
-          Close
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Command Palette Modal (⌘K) -->
-  <div id="cmdPaletteBackdrop" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm hidden items-start justify-center pt-16 sm:pt-24 p-4">
-    <div class="bg-white dark:bg-[#1C1B18] border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
-      <div class="p-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2.5">
-        <i data-lucide="search" class="w-4 h-4 text-teal-600 dark:text-amber-400 shrink-0"></i>
-        <input id="cmdPaletteInput" type="text" placeholder="Jump to section, copy email, or filter skills..." class="w-full bg-transparent text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none" />
-        <button id="closeCmdPaletteBtn" type="button" class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-500">ESC</button>
-      </div>
-      <div id="cmdPaletteList" class="max-h-72 overflow-y-auto p-2 space-y-1">
-        <!-- Populated via JS -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="toastBanner" class="fixed bottom-20 md:bottom-6 right-4 z-50 transform translate-y-12 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-4 py-3 rounded-xl shadow-xl border border-slate-700 dark:border-slate-200 flex items-center gap-2.5 text-xs font-medium">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0"></i>
-    <span id="toastMessage">Copied to clipboard!</span>
-  </div>
-
-  <!-- Application Logic -->
+  <!-- Twinkling Highland Stars & Enchanted Floating Candlelight Script -->
   <script>
     (function () {
-      // ==================== DATA STORE ====================
-      const PILLAR_DIAGRAMS = {
-        iac: {
-          title: 'AWS Modular Terraform & Remote State Blueprint',
-          steps: [
-            'Developer writes modular HCL (VPC, EC2, RDS, IAM)',
-            'Remote State locked in AWS S3 Backend',
-            'Automated 3-Tier AWS topology provisioned repeatably'
-          ],
-          code: 'terraform init && terraform validate && terraform apply -auto-approve'
-        },
-        cicd: {
-          title: 'Declarative Jenkins & GitHub Actions Delivery Pipeline',
-          steps: [
-            'Git Push triggers Webhook / GitHub Actions workflow',
-            'Jenkins Groovy pipeline executes Maven Build & SonarQube/Trivy checks',
-            'Docker image pushed & synced to Kubernetes via ArgoCD GitOps'
-          ],
-          code: 'pipeline { agent any; stages { stage("Build") ... stage("Deploy") } }'
-        },
-        observability: {
-          title: 'Full-Stack Prometheus, Grafana & CloudWatch Telemetry',
-          steps: [
-            'Node Exporter, Promtail & CloudWatch Agents scrape host/pod metrics',
-            'Prometheus & Loki aggregate time-series metrics and container logs',
-            'Grafana dashboards & Alertmanager trigger proactive health alerts'
-          ],
-          code: 'rate(http_requests_total{job="k8s-microservices"}[5m])'
-        }
-      };
+      const canvas = document.getElementById('hogwartsCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let stars = [];
+      let embers = [];
 
-      const SKILL_CATEGORIES = [
-        {
-          id: 'cloud',
-          title: 'Cloud Platforms',
-          badge: 'AWS Primary + Multi-Cloud',
-          icon: 'cloud',
-          groups: [
-            {
-              subtitle: 'AWS (Primary Hands-on)',
-              items: ['EC2', 'S3', 'EBS', 'IAM', 'VPC', 'ELB', 'ASG', 'Route 53', 'CloudWatch', 'CloudTrail', 'RDS', 'Lambda', 'EFS', 'KMS', 'WAF']
-            },
-            {
-              subtitle: 'Microsoft Azure (Working Exposure)',
-              items: ['Azure VMs', 'Load Balancer', 'Scaling', 'Storage', 'ARM Templates', 'Entra ID', 'Azure DevOps']
-            },
-            {
-              subtitle: 'Google Cloud (Working Exposure)',
-              items: ['Compute Engine', 'Cloud Storage', 'Instance Templates']
-            }
-          ]
-        },
-        {
-          id: 'containers',
-          title: 'Containers & Orchestration',
-          badge: 'Practiced & GitOps',
-          icon: 'boxes',
-          groups: [
-            {
-              subtitle: 'Docker Ecosystem',
-              items: ['Docker Images', 'Docker Compose', 'Container Networking', 'Volumes', 'Portainer']
-            },
-            {
-              subtitle: 'Kubernetes & GitOps',
-              items: ['Pods', 'Deployments', 'Services', 'ConfigMaps/Secrets', 'RBAC', 'HPA', 'Namespaces', 'Helm', 'Kustomize', 'Kops', 'Kubeadm', 'AWS EKS', 'CRDs', 'Network Policies', 'ArgoCD']
-            }
-          ]
-        },
-        {
-          id: 'cicd',
-          title: 'CI/CD & Version Control',
-          badge: 'Automated Pipelines',
-          icon: 'git-merge',
-          groups: [
-            {
-              subtitle: 'Pipeline Orchestration',
-              items: ['Jenkins Declarative & Scripted Groovy', 'Jenkins Master-Slave', 'Webhooks', 'Cron / PollSCM', 'GitHub Actions', 'GitLab CI']
-            },
-            {
-              subtitle: 'SCM & Build / Artifact Tools',
-              items: ['Git & GitHub', 'Maven', 'Nexus / Artifactory']
-            }
-          ]
-        },
-        {
-          id: 'iac',
-          title: 'IaC & Configuration Management',
-          badge: 'Declarative Provisioning',
-          icon: 'file-code-2',
-          groups: [
-            {
-              subtitle: 'Terraform Infrastructure as Code',
-              items: ['Terraform Modules', 'Workspaces', 'State Management (S3)', 'Terraform Cloud / HCP', 'Sentinel Policy']
-            },
-            {
-              subtitle: 'Ansible Configuration Management',
-              items: ['Ansible Playbooks', 'Roles', 'Ansible Vault', 'Ad-hoc Commands']
-            }
-          ]
-        },
-        {
-          id: 'monitoring',
-          title: 'Monitoring & Logging',
-          badge: 'Configured Telemetry',
-          icon: 'activity',
-          groups: [
-            {
-              subtitle: 'Metrics, Dashboards & APM',
-              items: ['Prometheus', 'Grafana', 'AWS CloudWatch', 'Dynatrace']
-            },
-            {
-              subtitle: 'Log Aggregation',
-              items: ['Loki', 'Promtail']
-            }
-          ]
-        },
-        {
-          id: 'systems',
-          title: 'Programming, OS & Security',
-          badge: 'Systems Foundation',
-          icon: 'shield',
-          groups: [
-            {
-              subtitle: 'Languages & Scripting',
-              items: ['Python', 'Groovy (Jenkins Pipeline DSL)', 'Bash / Shell Scripting']
-            },
-            {
-              subtitle: 'Systems, Networking & DevSecOps',
-              items: ['Linux (Red Hat, Ubuntu)', 'Windows Server', 'DNS', 'DHCP', 'TCP/IP', 'VPC Networking', 'SonarQube', 'Trivy', 'OWASP']
-            }
-          ]
-        }
-      ];
-
-      const AI_WORKFLOW_EXAMPLES = {
-        terraform: {
-          title: 'Drafting Modular AWS Terraform Definitions',
-          prompt: 'Prompt: Generate a reusable Terraform AWS VPC module with public/private subnets across 2 AZs and remote S3 state locking.',
-          output: `module "vpc_3tier" {\n  source             = "./modules/vpc"\n  vpc_cidr           = "10.0.0.0/16"\n  public_subnets     = ["10.0.1.0/24", "10.0.2.0/24"]\n  private_app_subnets= ["10.0.11.0/24", "10.0.12.0/24"]\n  enable_nat_gateway = true\n}`,
-          verification: 'Manual Check: Verified CIDR non-overlap, IAM least-privilege policies, and ran `terraform plan` in lab environment.'
-        },
-        bash: {
-          title: 'Constructing Bash Automation Boilerplate',
-          prompt: 'Prompt: Write a defensive Bash script to check disk utilization, rotate stale container logs, and alert if usage > 80%.',
-          output: `#!/usr/bin/env bash\nset -euo pipefail\nTHRESHOLD=80\nUSAGE=$(df -h / | awk 'NR==2 {gsub("%",""); print $5}')\nif [ "$USAGE" -ge "$THRESHOLD" ]; then\n  echo "[WARN] Disk usage at \${USAGE}% - pruning old logs"\n  journalctl --vacuum-time=7d\nfi`,
-          verification: 'Manual Check: Tested flags (`set -euo pipefail`), dry-ran on Ubuntu & Red Hat VMs before cron scheduling.'
-        },
-        regex: {
-          title: 'Synthesizing Log Regex Filters & Analyzing Error Traces',
-          prompt: 'Prompt: Extract 5xx HTTP errors and upstream timeout traces from Nginx/Kubernetes ingress logs for Promtail/Loki.',
-          output: `{job="ingress-nginx"} |= "upstream timed out" | regexp "(?P<client_ip>\\\\d+\\\\.\\\\d+\\\\.\\\\d+\\\\.\\\\d+).*status=(?P<status>5\\\\d{2})"`,
-          verification: 'Manual Check: Validated regex capture groups against live Grafana/Loki log streams to eliminate false positives.'
-        }
-      };
-
-      const PROJECTS_DATA = [
-        {
-          id: 'vishwaas-ai',
-          type: 'personal',
-          categoryBadge: 'Personal Project',
-          category: 'AI Verification • Python',
-          title: 'Vishwaas AI — Fake News Detector',
-          tags: ['PYTHON', 'AI VERIFICATION', 'MULTILINGUAL', 'OCR / TEXT ANALYSIS'],
-          description: 'Built an AI-powered verification tool using Python to analyze forwarded text messages and screenshots. Implemented logic to process user inputs across multiple Indian languages to help users assess the authenticity of regional claims.',
-          flow: [
-            '1. User submits forwarded message text or regional screenshot image.',
-            '2. Python preprocessing pipeline normalizes multilingual Indian language input.',
-            '3. AI verification logic cross-checks claim patterns and outputs an authenticity assessment.'
-          ],
-          link: 'https://github.com/aniketmandale/vishwaas-ai',
-          repoLabel: 'vishwaas-ai'
-        },
-        {
-          id: 'devops-academy',
-          type: 'personal',
-          categoryBadge: 'Personal Project',
-          category: 'Interactive Platform • EdTech',
-          title: 'Cloud DevOps Practice Academy',
-          tags: ['INTERACTIVE PLATFORM', 'INTERVIEW PREPARATION', 'MODULAR QUIZZES', 'DEVOPS CONCEPTS'],
-          description: 'Developed an interactive, quiz-based platform to help entry-level engineers practice core DevOps concepts for technical interviews. Designed straightforward modular assessments for foundational topics.',
-          flow: [
-            '1. Entry-level engineers select topic modules (Linux, Networking, AWS, Docker, K8s, IaC).',
-            '2. Interactive assessment engine serves scenario-based technical interview questions.',
-            '3. Instant feedback explains underlying architecture and DevOps best practices.'
-          ],
-          link: 'https://github.com/aniketmandale/Cloud-DevOps-Practice-Academy',
-          repoLabel: 'Cloud-DevOps-Practice-Academy'
-        },
-        {
-          id: 'k8s-argocd',
-          type: 'lab',
-          categoryBadge: 'Practice Lab',
-          category: 'Containers & GitOps',
-          title: 'Microservices Deployment with Docker, Kubernetes & ArgoCD',
-          tags: ['DOCKER', 'KUBERNETES', 'ARGOCD', 'GITOPS', 'MICROSERVICES'],
-          description: 'Containerized a sample microservice application with Docker and deployed it to a Kubernetes cluster. Set up GitOps-based continuous deployment for the cluster using ArgoCD.',
-          flow: [
-            '1. Packaged microservice runtime and dependencies into multi-stage Docker images.',
-            '2. Authored Kubernetes manifests (Deployments, Services, ConfigMaps, HPA).',
-            '3. Configured ArgoCD to watch Git repository state and auto-sync cluster changes.'
-          ],
-          link: 'https://github.com/aniketmandale?tab=repositories',
-          repoLabel: 'GitHub Repos'
-        },
-        {
-          id: 'cicd-automation',
-          type: 'lab',
-          categoryBadge: 'Practice Lab',
-          category: 'CI/CD Automation',
-          title: 'CI/CD Pipeline Automation (Jenkins & GitHub Actions)',
-          tags: ['JENKINS', 'GROOVY DSL', 'GITHUB ACTIONS', 'MAVEN', 'CI/CD'],
-          description: 'Configured a Jenkins pipeline using declarative Groovy syntax in a Jenkinsfile to automate build, test, and deployment stages for a sample application. Built a multi-job GitHub Actions workflow for continuous integration.',
-          flow: [
-            '1. Commit triggers GitHub Actions multi-job CI checks and webhook to Jenkins.',
-            '2. Declarative Groovy Jenkinsfile runs Maven build, unit tests, and artifact packaging.',
-            '3. Automated deployment stage rolls out verified build to target environment.'
-          ],
-          link: 'https://github.com/aniketmandale?tab=repositories',
-          repoLabel: 'GitHub Repos'
-        },
-        {
-          id: 'aws-3tier-terraform',
-          type: 'lab',
-          categoryBadge: 'Practice Lab',
-          category: 'Cloud IaC',
-          title: '3-Tier Infrastructure Provisioning on AWS',
-          tags: ['TERRAFORM', 'AWS VPC', 'EC2 & ASG', 'RDS', 'S3 REMOTE STATE', 'IAM'],
-          description: 'Designed and provisioned a 3-tier architecture (web, application, database layers) on AWS using Terraform modules. Provisioned VPC, EC2, S3, RDS, IAM, and remote state in an S3 backend.',
-          flow: [
-            '1. Structured reusable Terraform modules for Network (VPC/Subnets), Compute (EC2), and Data (RDS).',
-            '2. Configured remote state storage in AWS S3 with strict IAM access controls.',
-            '3. Provisioned isolated web, app, and database tiers following cloud security best practices.'
-          ],
-          link: 'https://github.com/aniketmandale?tab=repositories',
-          repoLabel: 'GitHub Repos'
-        },
-        {
-          id: 'ansible-config',
-          type: 'lab',
-          categoryBadge: 'Practice Lab',
-          category: 'Config Management',
-          title: 'Configuration Management & Deployment Automation',
-          tags: ['ANSIBLE', 'PLAYBOOKS & ROLES', 'AWS EC2', 'LINUX AUTOMATION'],
-          description: 'Automated server configuration, package installation, and application deployment using Ansible playbooks and roles on AWS EC2.',
-          flow: [
-            '1. Defined inventory of AWS EC2 Linux instances and SSH connection parameters.',
-            '2. Built modular Ansible Roles for baseline OS hardening, package setup, and service startup.',
-            '3. Executed idempotent Ansible Playbooks to achieve consistent fleet configuration.'
-          ],
-          link: 'https://github.com/aniketmandale?tab=repositories',
-          repoLabel: 'GitHub Repos'
-        },
-        {
-          id: 'infra-monitoring',
-          type: 'lab',
-          categoryBadge: 'Practice Lab',
-          category: 'Observability',
-          title: 'Infrastructure Monitoring Practice',
-          tags: ['PROMETHEUS', 'GRAFANA', 'AWS CLOUDWATCH', 'ALERTING', 'OBSERVABILITY'],
-          description: 'Set up monitoring dashboards and alerting rules using Prometheus, Grafana, and CloudWatch to track infrastructure and application health.',
-          flow: [
-            '1. Configured Prometheus scrape targets and AWS CloudWatch metrics collection.',
-            '2. Built visual Grafana dashboards tracking CPU, memory, disk I/O, and request latency.',
-            '3. Defined threshold alerting rules to detect anomalies and service degradation early.'
-          ],
-          link: 'https://github.com/aniketmandale?tab=repositories',
-          repoLabel: 'GitHub Repos'
-        }
-      ];
-
-      // ==================== STATE ====================
-      let activeSkillCategory = 'all';
-      let skillSearchQuery = '';
-      let activeProjectFilter = 'all';
-
-      // ==================== HELPERS ====================
-      function showToast(msg) {
-        const banner = document.getElementById('toastBanner');
-        const text = document.getElementById('toastMessage');
-        if (!banner || !text) return;
-        text.textContent = msg;
-        banner.classList.remove('translate-y-12', 'opacity-0');
-        banner.classList.add('translate-y-0', 'opacity-100');
-        if (window.__toastTimer) clearTimeout(window.__toastTimer);
-        window.__toastTimer = setTimeout(() => {
-          banner.classList.add('translate-y-12', 'opacity-0');
-          banner.classList.remove('translate-y-0', 'opacity-100');
-        }, 2600);
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        initParticles();
       }
 
-      function copyTextToClipboard(text) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => {
-            showToast('Email copied: ' + text);
-          }).catch(() => {
-            fallbackCopy(text);
-          });
-        } else {
-          fallbackCopy(text);
+      function initParticles() {
+        const starCount = Math.min(180, Math.floor((width * height) / 9500));
+        stars = Array.from({ length: starCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height * 0.65,
+          r: Math.random() * 1.4 + 0.35,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.008 + Math.random() * 0.02
+        }));
+
+        const emberCount = Math.min(34, Math.max(16, Math.floor(width / 50)));
+        embers = Array.from({ length: emberCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height * 0.8,
+          vy: -(0.12 + Math.random() * 0.25),
+          vx: (Math.random() - 0.5) * 0.16,
+          size: 1.4 + Math.random() * 2.2,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (const s of stars) {
+          s.phase += s.speed;
+          const alpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(232, 240, 255, ${alpha.toFixed(3)})`;
+          ctx.fill();
         }
-      }
 
-      function fallbackCopy(text) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast('Email copied: ' + text);
-        } catch (e) {
-          showToast('Email: ' + text);
-        }
-        document.body.removeChild(ta);
-      }
+        for (const e of embers) {
+          e.x += e.vx + Math.sin(e.phase) * 0.08;
+          e.y += e.vy;
+          e.phase += 0.025;
 
-      // ==================== THEME MANAGEMENT ====================
-      const htmlEl = document.documentElement;
-      const themeToggleBtn = document.getElementById('themeToggleBtn');
-      const themeIconSun = document.getElementById('themeIconSun');
-      const themeIconMoon = document.getElementById('themeIconMoon');
-
-      function updateThemeIcons() {
-        const isDark = htmlEl.classList.contains('dark');
-        if (isDark) {
-          themeIconSun.classList.remove('hidden');
-          themeIconMoon.classList.add('hidden');
-        } else {
-          themeIconSun.classList.add('hidden');
-          themeIconMoon.classList.remove('hidden');
-        }
-      }
-
-      try {
-        const savedTheme = localStorage.getItem('am_portfolio_theme');
-        if (savedTheme === 'dark') {
-          htmlEl.classList.add('dark');
-        } else {
-          htmlEl.classList.remove('dark');
-        }
-      } catch (e) {}
-      updateThemeIcons();
-
-      themeToggleBtn.addEventListener('click', () => {
-        htmlEl.classList.toggle('dark');
-        const isDark = htmlEl.classList.contains('dark');
-        try {
-          localStorage.setItem('am_portfolio_theme', isDark ? 'dark' : 'light');
-        } catch (e) {}
-        updateThemeIcons();
-        showToast(isDark ? 'Switched to Dark Cloud Theme' : 'Switched to Light Theme');
-      });
-
-      // ==================== MOBILE DRAWER ====================
-      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-      const closeMobileDrawerBtn = document.getElementById('closeMobileDrawerBtn');
-      const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
-      const mobileDrawerPanel = document.getElementById('mobileDrawerPanel');
-
-      function openMobileDrawer() {
-        mobileDrawerBackdrop.classList.remove('hidden');
-        requestAnimationFrame(() => {
-          mobileDrawerBackdrop.classList.remove('opacity-0');
-          mobileDrawerPanel.classList.remove('translate-x-full');
-        });
-      }
-
-      function closeMobileDrawer() {
-        mobileDrawerBackdrop.classList.add('opacity-0');
-        mobileDrawerPanel.classList.add('translate-x-full');
-        setTimeout(() => {
-          mobileDrawerBackdrop.classList.add('hidden');
-        }, 200);
-      }
-
-      mobileMenuBtn.addEventListener('click', openMobileDrawer);
-      closeMobileDrawerBtn.addEventListener('click', closeMobileDrawer);
-      mobileDrawerBackdrop.addEventListener('click', (e) => {
-        if (e.target === mobileDrawerBackdrop) closeMobileDrawer();
-      });
-
-      // Smooth Section Navigation
-      function scrollToSection(id) {
-        const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
-
-      document.querySelectorAll('.nav-scroll-link, .mobile-nav-link, .mobile-bottom-link').forEach((link) => {
-        link.addEventListener('click', (e) => {
-          const targetId = link.getAttribute('data-nav');
-          if (targetId) {
-            e.preventDefault();
-            closeMobileDrawer();
-            scrollToSection(targetId);
+          if (e.y < -15) {
+            e.y = height * 0.85;
+            e.x = Math.random() * width;
           }
-        });
-      });
+          if (e.x < -10) e.x = width + 10;
+          if (e.x > width + 10) e.x = -10;
 
-      // ==================== INTERACTIVE TERMINAL ====================
-      const terminalOutput = document.getElementById('terminalOutput');
-      const terminalForm = document.getElementById('terminalForm');
-      const terminalInput = document.getElementById('terminalInput');
-
-      function runTerminalCommand(rawCmd) {
-        const cmd = rawCmd.trim().toLowerCase();
-        if (!cmd) return;
-
-        if (cmd === 'clear') {
-          terminalOutput.innerHTML = '<div class="text-slate-400 text-[11px]">Terminal cleared. Type <span class="text-cyan-400">help</span> for available commands.</div>';
-          return;
+          const flicker = 0.55 + 0.45 * Math.sin(e.phase * 1.7);
+          const grad = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.size * 4.5);
+          grad.addColorStop(0, `rgba(255, 224, 145, ${(0.85 * flicker).toFixed(3)})`);
+          grad.addColorStop(0.4, `rgba(255, 184, 77, ${(0.32 * flicker).toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(255, 184, 77, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.size * 4.5, 0, Math.PI * 2);
+          ctx.fill();
         }
 
-        let responseHtml = '';
-        if (cmd === 'help') {
-          responseHtml = `
-            <div class="text-slate-300 space-y-1">
-              <p class="text-cyan-400 font-semibold">Available CLI Commands:</p>
-              <p>• <span class="text-emerald-400">whoami</span> — Display engineer profile &amp; summary</p>
-              <p>• <span class="text-emerald-400">terraform plan</span> — Preview 3-Tier AWS IaC resources</p>
-              <p>• <span class="text-emerald-400">kubectl get pods</span> — Inspect Kubernetes &amp; ArgoCD cluster</p>
-              <p>• <span class="text-emerald-400">skills --cloud</span> — List cloud &amp; DevOps stack</p>
-              <p>• <span class="text-emerald-400">labs</span> — List hands-on projects &amp; practice labs</p>
-              <p>• <span class="text-emerald-400">contact</span> — Show email, LinkedIn &amp; GitHub links</p>
-              <p>• <span class="text-emerald-400">clear</span> — Clear terminal output</p>
-            </div>`;
-        } else if (cmd.startsWith('whoami')) {
-          responseHtml = `
-            <div class="text-slate-300 space-y-1">
-              <p><span class="text-cyan-400">Engineer:</span> Aniket Mandale (Nagpur, Maharashtra, India)</p>
-              <p><span class="text-cyan-400">Focus:</span> Aspiring DevOps &amp; Cloud Support Engineer</p>
-              <p><span class="text-cyan-400">Background:</span> B.Tech CSE | Jr. Network Engineer Intern @ Xceller IT Services</p>
-            </div>`;
-        } else if (cmd.includes('terraform')) {
-          responseHtml = `
-            <div class="text-slate-300 space-y-1">
-              <p class="text-emerald-400">+ module.aws_3tier_vpc.aws_vpc.main (10.0.0.0/16)</p>
-              <p class="text-emerald-400">+ module.compute.aws_autoscaling_group.web_tier</p>
-              <p class="text-emerald-400">+ module.database.aws_db_instance.rds_multi_az</p>
-              <p class="text-cyan-300">Plan: 18 to add, 0 to change, 0 to destroy. (Remote State: S3)</p>
-            </div>`;
-        } else if (cmd.includes('kubectl')) {
-          responseHtml = `
-            <div class="text-slate-300 space-y-0.5">
-              <p class="text-slate-400">NAME                               READY   STATUS    RESTARTS   AGE</p>
-              <p>api-gateway-7d9c8b6f4-x2k9p        1/1     <span class="text-emerald-400">Running</span>   0          14d</p>
-              <p>auth-service-5c8b9d7f2-m4n8q       1/1     <span class="text-emerald-400">Running</span>   0          14d</p>
-              <p>argocd-application-controller-0    1/1     <span class="text-emerald-400">Synced</span>    0          21d</p>
-              <p>prometheus-kube-state-metrics      1/1     <span class="text-emerald-400">Running</span>   0          21d</p>
-            </div>`;
-        } else if (cmd.includes('skill')) {
-          responseHtml = `
-            <div class="text-slate-300 space-y-1">
-              <p><span class="text-cyan-400">[AWS Primary]:</span> EC2, S3, EBS, IAM, VPC, ELB, ASG, Route 53, CloudWatch, CloudTrail, RDS, Lambda, EFS, KMS, WAF</p>
-              <p><span class="text-indigo-400">[Containers/IaC]:</span> Docker, Kubernetes (EKS, Helm, RBAC, HPA), ArgoCD, Terraform, Ansible</p>
-              <p><span class="text-emerald-400">[CI/CD &amp; Obs]:</span> Jenkins (Groovy), GitHub Actions, Prometheus, Grafana, Loki</p>
-            </div>`;
-        } else if (cmd.includes('lab') || cmd.includes('project')) {
-          responseHtml = `
-            <div class="text-slate-300 space-y-1">
-              <p>1. <span class="text-cyan-400">Vishwaas AI</span> — Multilingual Fake News Detector (Python)</p>
-              <p>2. <span class="text-cyan-400">Cloud DevOps Practice Academy</span> — Interactive Interview Prep</p>
-              <p>3. <span class="text-emerald-400">Labs:</span> K8s + ArgoCD | Jenkins &amp; GH Actions CI/CD | AWS 3-Tier Terraform | Ansible EC2 | Prometheus &amp; Grafana</p>
-            </div>`;
-        } else if (cmd.includes('contact')) {
-          responseHtml = `
-            <div class="text-slate-300 space-y-1">
-              <p>Email: <span class="text-cyan-400">aniketmandale.professional999@gmail.com</span></p>
-              <p>GitHub: <a href="https://github.com/aniketmandale" target="_blank" class="underline text-cyan-400">github.com/aniketmandale</a></p>
-              <p>LinkedIn: <a href="https://www.linkedin.com/in/aniket-mandale-2820111b8/" target="_blank" class="underline text-cyan-400">linkedin.com/in/aniket-mandale-2820111b8</a></p>
-            </div>`;
-        } else {
-          responseHtml = `<div class="text-amber-300">Command not recognized: "${rawCmd}". Type <span class="text-cyan-400">help</span> for available commands.</div>`;
-        }
-
-        const block = document.createElement('div');
-        block.innerHTML = `
-          <div><span class="text-emerald-400">aniket@cloud-ops</span>:<span class="text-cyan-400">~</span>$ <span class="text-white"></span></div>
-          <div class="mt-1 pl-3 border-l-2 border-slate-700">${responseHtml}</div>
-        `;
-        block.querySelector('span.text-white').textContent = rawCmd;
-        terminalOutput.appendChild(block);
-        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        requestAnimationFrame(draw);
       }
 
-      document.querySelectorAll('.term-cmd-chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          runTerminalCommand(chip.getAttribute('data-cmd'));
-        });
-      });
-
-      terminalForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const val = terminalInput.value;
-        if (val.trim()) {
-          runTerminalCommand(val);
-          terminalInput.value = '';
-        }
-      });
-
-      // ==================== HERO FOCUS BADGES ====================
-      document.querySelectorAll('.hero-badge-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const cat = btn.getAttribute('data-focus-filter');
-          activeSkillCategory = cat;
-          renderSkillTabs();
-          renderSkillsGrid();
-          scrollToSection('skills');
-        });
-      });
-
-      // ==================== PILLAR ARCHITECTURE SWITCHER ====================
-      const pillarContainer = document.getElementById('pillarDiagramContainer');
-      function renderPillarDiagram(key) {
-        const data = PILLAR_DIAGRAMS[key] || PILLAR_DIAGRAMS.iac;
-        pillarContainer.innerHTML = `
-          <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-800">
-            <span class="text-cyan-400 font-semibold">${data.title}</span>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/20">VERIFIED WORKFLOW</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
-            ${data.steps.map((step, idx) => `
-              <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800/90 flex items-start gap-2">
-                <span class="w-5 h-5 rounded bg-cyan-500/20 text-cyan-300 flex items-center justify-center shrink-0 text-[10px] font-bold">${idx + 1}</span>
-                <span class="text-[11px] text-slate-300 leading-snug">${step}</span>
-              </div>
-            `).join('')}
-          </div>
-          <div class="px-3 py-2 rounded-lg bg-slate-900/90 border border-slate-800 text-[11px] text-emerald-400 overflow-x-auto">
-            $ ${data.code}
-          </div>
-        `;
-      }
-
-      document.querySelectorAll('.pillar-card-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.pillar-card-btn').forEach((b) => {
-            b.className = 'pillar-card-btn text-left p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 bg-slate-50/60 dark:bg-slate-950/40 transition-all';
-          });
-          btn.className = 'pillar-card-btn text-left p-4 rounded-xl border-2 border-cyan-500 bg-cyan-500/5 dark:bg-cyan-500/10 transition-all';
-          renderPillarDiagram(btn.getAttribute('data-pillar'));
-        });
-      });
-      renderPillarDiagram('iac');
-
-      // ==================== SKILLS EXPLORER ====================
-      const skillsGridContainer = document.getElementById('skillsGridContainer');
-      const skillSearchInput = document.getElementById('skillSearchInput');
-      const clearSkillSearchBtn = document.getElementById('clearSkillSearchBtn');
-
-      function renderSkillTabs() {
-        document.querySelectorAll('.skill-tab-btn').forEach((btn) => {
-          const cat = btn.getAttribute('data-skill-cat');
-          if (cat === activeSkillCategory) {
-            btn.className = 'skill-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-700 dark:bg-teal-600 text-white border-2 border-teal-700 dark:border-teal-500 shadow-sm transition-all';
-          } else {
-            btn.className = 'skill-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white dark:bg-[#1C1B19] text-stone-700 dark:text-stone-200 border-2 border-stone-300 dark:border-stone-700 hover:border-teal-600 transition-all';
-          }
-        });
-      }
-
-      function renderSkillsGrid() {
-        const query = skillSearchQuery.trim().toLowerCase();
-        const filteredCategories = SKILL_CATEGORIES.filter((cat) => {
-          if (activeSkillCategory !== 'all' && cat.id !== activeSkillCategory) return false;
-          if (!query) return true;
-          const matchesTitle = cat.title.toLowerCase().includes(query);
-          const matchesItem = cat.groups.some((g) =>
-            g.subtitle.toLowerCase().includes(query) ||
-            g.items.some((item) => item.toLowerCase().includes(query))
-          );
-          return matchesTitle || matchesItem;
-        });
-
-        if (filteredCategories.length === 0) {
-          skillsGridContainer.innerHTML = `
-            <div class="col-span-full p-8 rounded-2xl bg-white dark:bg-[#1C1B19] border border-slate-200 dark:border-slate-800 text-center space-y-3">
-              <p class="text-sm text-slate-600 dark:text-slate-300">No skills matched "<span class="font-mono font-semibold text-teal-600 dark:text-amber-400">${skillSearchQuery}</span>".</p>
-              <button type="button" id="resetSkillFilterBtn" class="px-4 py-2 rounded-xl bg-teal-700 dark:bg-teal-600 text-white text-xs font-semibold">Reset Filters</button>
-            </div>
-          `;
-          const resetBtn = document.getElementById('resetSkillFilterBtn');
-          if (resetBtn) {
-            resetBtn.addEventListener('click', () => {
-              activeSkillCategory = 'all';
-              skillSearchQuery = '';
-              skillSearchInput.value = '';
-              clearSkillSearchBtn.classList.add('hidden');
-              renderSkillTabs();
-              renderSkillsGrid();
-            });
-          }
-          return;
-        }
-
-        const UNIFIED_PALETTE = {
-          bar: 'from-teal-700 to-teal-600',
-          border: 'border-2 border-stone-300 dark:border-stone-700 hover:border-teal-700 dark:hover:border-teal-500',
-          iconBox: 'bg-teal-500/10 text-teal-800 dark:text-teal-300 border border-teal-600/30',
-          badge: 'bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200 border border-stone-300 dark:border-stone-600',
-          pill: 'bg-stone-50 dark:bg-stone-800/90 text-stone-800 dark:text-stone-100 border border-stone-300 dark:border-stone-600 font-medium'
-        };
-        const CAT_PALETTES = {
-          cloud: UNIFIED_PALETTE,
-          containers: UNIFIED_PALETTE,
-          cicd: UNIFIED_PALETTE,
-          iac: UNIFIED_PALETTE,
-          monitoring: UNIFIED_PALETTE,
-          systems: UNIFIED_PALETTE
-        };
-
-        skillsGridContainer.innerHTML = filteredCategories.map((cat) => {
-          const pal = CAT_PALETTES[cat.id] || CAT_PALETTES.cloud;
-          return `
-          <div class="rounded-2xl bg-white dark:bg-[#1C1B19] ${pal.border} p-5 shadow-sm flex flex-col justify-between space-y-4 transition-all relative overflow-hidden">
-            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${pal.bar}"></div>
-            <div>
-              <div class="flex items-center justify-between gap-2 pb-3 border-b-2 border-stone-200 dark:border-stone-700">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-8 h-8 rounded-lg ${pal.iconBox} flex items-center justify-center">
-                    <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
-                  </div>
-                  <h3 class="font-bold text-base text-stone-900 dark:text-white">${cat.title}</h3>
-                </div>
-                <span class="text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full ${pal.badge}">${cat.badge}</span>
-              </div>
-
-              <div class="mt-3.5 space-y-3.5">
-                ${cat.groups.map((grp) => {
-                  const itemsToShow = query
-                    ? grp.items.filter((i) => i.toLowerCase().includes(query) || grp.subtitle.toLowerCase().includes(query) || cat.title.toLowerCase().includes(query))
-                    : grp.items;
-                  if (itemsToShow.length === 0) return '';
-                  return `
-                    <div>
-                      <p class="text-[11px] font-mono font-medium text-stone-500 dark:text-stone-400 mb-1.5">${grp.subtitle}</p>
-                      <div class="flex flex-wrap gap-1.5">
-                        ${itemsToShow.map((skill) => {
-                          const isHighlighted = query && skill.toLowerCase().includes(query);
-                          return `<span class="px-2.5 py-1 rounded-lg text-xs font-mono ${
-                            isHighlighted
-                              ? 'bg-amber-500 text-stone-950 font-bold shadow-sm'
-                              : pal.pill
-                          }">${skill}</span>`;
-                        }).join('')}
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-          </div>
-        `}).join('');
-
-        if (window.lucide) window.lucide.createIcons();
-      }
-
-      document.querySelectorAll('.skill-tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeSkillCategory = btn.getAttribute('data-skill-cat');
-          renderSkillTabs();
-          renderSkillsGrid();
-        });
-      });
-
-      skillSearchInput.addEventListener('input', (e) => {
-        skillSearchQuery = e.target.value;
-        if (skillSearchQuery.trim()) {
-          clearSkillSearchBtn.classList.remove('hidden');
-        } else {
-          clearSkillSearchBtn.classList.add('hidden');
-        }
-        renderSkillsGrid();
-      });
-
-      clearSkillSearchBtn.addEventListener('click', () => {
-        skillSearchQuery = '';
-        skillSearchInput.value = '';
-        clearSkillSearchBtn.classList.add('hidden');
-        renderSkillsGrid();
-      });
-
-      renderSkillsGrid();
-
-      // ==================== AI WORKFLOW TABS ====================
-      const aiWorkflowDisplay = document.getElementById('aiWorkflowDisplay');
-      function renderAiWorkflow(tabKey) {
-        const item = AI_WORKFLOW_EXAMPLES[tabKey] || AI_WORKFLOW_EXAMPLES.terraform;
-        aiWorkflowDisplay.innerHTML = `
-          <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-300">
-            <span class="text-cyan-400 font-semibold block mb-1">${item.title}</span>
-            <p class="text-[11px] text-slate-400">${item.prompt}</p>
-          </div>
-          <pre class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-emerald-300 overflow-x-auto leading-relaxed text-[11px]"><code>${item.output}</code></pre>
-          <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-[11px]">
-            ${item.verification}
-          </div>
-        `;
-      }
-
-      document.querySelectorAll('.ai-workflow-tab').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.ai-workflow-tab').forEach((b) => {
-            b.className = 'ai-workflow-tab px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all';
-          });
-          btn.className = 'ai-workflow-tab px-3 py-1.5 rounded-lg text-xs font-mono bg-teal-700 dark:bg-teal-600 text-white font-semibold transition-all';
-          renderAiWorkflow(btn.getAttribute('data-ai-tab'));
-        });
-      });
-      renderAiWorkflow('terraform');
-
-      // ==================== PROJECTS & LABS RENDERER + MODAL ====================
-      const projectsGridContainer = document.getElementById('projectsGridContainer');
-      const projectModalBackdrop = document.getElementById('projectModalBackdrop');
-      const closeProjectModalBtn = document.getElementById('closeProjectModalBtn');
-      const closeProjectModalFooterBtn = document.getElementById('closeProjectModalFooterBtn');
-
-      function openProjectModal(projId) {
-        const proj = PROJECTS_DATA.find((p) => p.id === projId);
-        if (!proj) return;
-        document.getElementById('modalProjCategory').textContent = `${proj.categoryBadge} • ${proj.category}`;
-        document.getElementById('modalProjTitle').textContent = proj.title;
-        document.getElementById('modalProjDesc').textContent = proj.description;
-        document.getElementById('modalProjFlow').innerHTML = proj.flow.map((step) => `<p>${step}</p>`).join('');
-        document.getElementById('modalProjTags').innerHTML = proj.tags.map((t) =>
-          `<span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">${t}</span>`
-        ).join('');
-        document.getElementById('modalProjLink').href = proj.link;
-        projectModalBackdrop.classList.remove('hidden');
-        projectModalBackdrop.classList.add('flex');
-      }
-
-      function closeProjectModal() {
-        projectModalBackdrop.classList.add('hidden');
-        projectModalBackdrop.classList.remove('flex');
-      }
-
-      closeProjectModalBtn.addEventListener('click', closeProjectModal);
-      closeProjectModalFooterBtn.addEventListener('click', closeProjectModal);
-      projectModalBackdrop.addEventListener('click', (e) => {
-        if (e.target === projectModalBackdrop) closeProjectModal();
-      });
-
-      function renderProjectsGrid() {
-        const PROJ_ACCENTS = [
-          { bar: 'from-teal-700/70 to-teal-600/30', badge: 'bg-teal-500/10 text-teal-800 dark:text-teal-300 border-teal-500/20', tag: 'bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 border border-stone-200/70 dark:border-stone-700', btn: 'text-teal-700 dark:text-teal-400' }
-        ];
-        const list = PROJECTS_DATA.filter((p) => activeProjectFilter === 'all' || p.type === activeProjectFilter);
-        projectsGridContainer.innerHTML = list.map((proj, idx) => {
-          const acc = PROJ_ACCENTS[idx % PROJ_ACCENTS.length];
-          return `
-            <article class="rounded-2xl bg-white dark:bg-[#1C1B19] border-2 border-stone-300 dark:border-stone-700 p-5 shadow-sm flex flex-col justify-between hover:border-teal-700 dark:hover:border-teal-500 transition-all group relative overflow-hidden">
-              <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${acc.bar}"></div>
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-3 pt-1">
-                  <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold border ${acc.badge}">${proj.categoryBadge}</span>
-                  <span class="text-[11px] font-mono text-stone-500 dark:text-stone-400">${proj.category}</span>
-                </div>
-
-                <h3 class="text-lg font-bold text-stone-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-amber-400 transition-colors">
-                  ${proj.title}
-                </h3>
-
-                <p class="mt-2 text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
-                  ${proj.description}
-                </p>
-              </div>
-
-              <div class="mt-5 pt-4 border-t border-stone-100 dark:border-stone-800/80 space-y-3">
-                <div class="flex flex-wrap gap-1.5">
-                  ${proj.tags.map((t) => `<span class="px-2 py-0.5 rounded text-[10px] font-mono font-medium ${acc.tag}">${t}</span>`).join('')}
-                </div>
-
-                <div class="flex items-center justify-between gap-2 pt-1">
-                  <button type="button" data-open-proj="${proj.id}" class="open-proj-modal-btn text-xs font-mono font-semibold ${acc.btn} hover:underline flex items-center gap-1">
-                    <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-                    Inspect Pipeline
-                  </button>
-                  <a href="${proj.link}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-stone-100 dark:bg-stone-800 hover:bg-emerald-600 hover:text-white text-stone-700 dark:text-stone-200 text-xs font-medium inline-flex items-center gap-1.5 transition-colors">
-                    <i data-lucide="github" class="w-3.5 h-3.5"></i>
-                    <span>${proj.repoLabel || "GitHub"}</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
-
-        document.querySelectorAll('.open-proj-modal-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            openProjectModal(btn.getAttribute('data-open-proj'));
-          });
-        });
-
-        if (window.lucide) window.lucide.createIcons();
-      }
-
-      document.querySelectorAll('.proj-filter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeProjectFilter = btn.getAttribute('data-proj-filter');
-          document.querySelectorAll('.proj-filter-btn').forEach((b) => {
-            b.className = 'proj-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-medium bg-white dark:bg-[#1C1B19] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all';
-          });
-          btn.className = 'proj-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-700 dark:bg-teal-600 text-white transition-all';
-          renderProjectsGrid();
-        });
-      });
-
-      renderProjectsGrid();
-
-      // ==================== COPY EMAIL TRIGGERS ====================
-      document.querySelectorAll('.copy-email-trigger').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const email = btn.getAttribute('data-copy-email') || 'aniketmandale.professional999@gmail.com';
-          copyTextToClipboard(email);
-        });
-      });
-
-// Quick Email Composer removed per user request
-
-      // ==================== COMMAND PALETTE (⌘K) ====================
-      const openCmdPaletteBtn = document.getElementById('openCmdPaletteBtn');
-      const closeCmdPaletteBtn = document.getElementById('closeCmdPaletteBtn');
-      const cmdPaletteBackdrop = document.getElementById('cmdPaletteBackdrop');
-      const cmdPaletteInput = document.getElementById('cmdPaletteInput');
-      const cmdPaletteList = document.getElementById('cmdPaletteList');
-
-      const COMMAND_ACTIONS = [
-        { label: 'Jump to About & Engineering Focus', category: 'Navigation', action: () => scrollToSection('about') },
-        { label: 'Jump to Technical Skills & Cloud Toolkit', category: 'Navigation', action: () => scrollToSection('skills') },
-        { label: 'Jump to AI Workflows', category: 'Navigation', action: () => scrollToSection('ai-workflows') },
-        { label: 'Jump to Projects & Practice Labs', category: 'Navigation', action: () => scrollToSection('projects') },
-        { label: 'Jump to Experience & Education Journey', category: 'Navigation', action: () => scrollToSection('journey') },
-        { label: 'Jump to Contact & Direct Links', category: 'Navigation', action: () => scrollToSection('contact') },
-        { label: 'Copy Email (aniketmandale.professional999@gmail.com)', category: 'Action', action: () => copyTextToClipboard('aniketmandale.professional999@gmail.com') },
-        { label: 'Toggle Dark / Light Theme', category: 'Action', action: () => themeToggleBtn.click() },
-        { label: 'Inspect Lab: 3-Tier Infrastructure on AWS (Terraform)', category: 'Lab', action: () => openProjectModal('aws-3tier-terraform') },
-        { label: 'Inspect Lab: Microservices with Docker, K8s & ArgoCD', category: 'Lab', action: () => openProjectModal('k8s-argocd') },
-        { label: 'Inspect Project: Vishwaas AI — Fake News Detector', category: 'Project', action: () => openProjectModal('vishwaas-ai') }
-      ];
-
-      function renderCmdPalette(filterText) {
-        const q = (filterText || '').trim().toLowerCase();
-        const matches = COMMAND_ACTIONS.filter((item) =>
-          !q || item.label.toLowerCase().includes(q) || item.category.toLowerCase().includes(q)
-        );
-        cmdPaletteList.innerHTML = matches.map((item, idx) => `
-          <button type="button" data-cmd-idx="${idx}" class="cmd-palette-item w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-cyan-500/10 flex items-center justify-between gap-2 transition-colors">
-            <span class="text-xs font-medium text-slate-800 dark:text-slate-200">${item.label}</span>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 shrink-0">${item.category}</span>
-          </button>
-        `).join('');
-
-        cmdPaletteList.querySelectorAll('.cmd-palette-item').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const index = parseInt(btn.getAttribute('data-cmd-idx'), 10);
-            const selected = matches[index];
-            closeCmdPalette();
-            if (selected && selected.action) selected.action();
-          });
-        });
-      }
-
-      function openCmdPalette() {
-        cmdPaletteBackdrop.classList.remove('hidden');
-        cmdPaletteBackdrop.classList.add('flex');
-        cmdPaletteInput.value = '';
-        renderCmdPalette('');
-        setTimeout(() => cmdPaletteInput.focus(), 50);
-      }
-
-      function closeCmdPalette() {
-        cmdPaletteBackdrop.classList.add('hidden');
-        cmdPaletteBackdrop.classList.remove('flex');
-      }
-
-      openCmdPaletteBtn.addEventListener('click', openCmdPalette);
-      closeCmdPaletteBtn.addEventListener('click', closeCmdPalette);
-      cmdPaletteBackdrop.addEventListener('click', (e) => {
-        if (e.target === cmdPaletteBackdrop) closeCmdPalette();
-      });
-      cmdPaletteInput.addEventListener('input', (e) => {
-        renderCmdPalette(e.target.value);
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          if (cmdPaletteBackdrop.classList.contains('hidden')) openCmdPalette();
-          else closeCmdPalette();
-        } else if (e.key === 'Escape') {
-          closeCmdPalette();
-          closeProjectModal();
-          closeMobileDrawer();
-        }
-      });
-
-      // Initialize Lucide icons
-      if (window.lucide) {
-        window.lucide.createIcons();
-      }
+      window.addEventListener('resize', resize);
+      resize();
+      requestAnimationFrame(draw);
     })();
   </script>
 </body>
